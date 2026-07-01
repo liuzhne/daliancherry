@@ -1,0 +1,46 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/category/category",
+    "pages/cart/cart",
+    "pages/user/user",
+    "pages/address/list/list",
+    "pages/address/edit/edit",
+    "pages/coupon/list/list",
+    "pages/member/center/center",
+    "pages/giftcard/list/list",
+    "pages/giftcard/redeem/redeem",
+    "pages/product/detail",
+    "pages/order/confirm/confirm",
+    "pages/order/list/list",
+    "pages/order/detail/detail",
+    "pages/aftersale/list/list",
+    "pages/aftersale/apply/apply",
+    "pages/review/list/list",
+    "pages/review/apply/apply",
+    "pages/article/detail/detail",
+    "pages/service/service",
+    "pages/admin/index/index"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#c0392b",
+    "navigationBarTextStyle": "white",
+    "navigationBarTitleText": "真正鲜·大连樱桃",
+    "backgroundColor": "#f7f7f7",
+    "backgroundTextStyle": "light"
+  },
+  "tabBar": {
+    "color": "#999999",
+    "selectedColor": "#c0392b",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "black",
+    "list": [
+      { "pagePath": "pages/index/index", "text": "首页" },
+      { "pagePath": "pages/category/category", "text": "分类" },
+      { "pagePath": "pages/cart/cart", "text": "购物车" },
+      { "pagePath": "pages/user/user", "text": "我的" }
+    ]
+  },
+  "sitemapLocation": "sitemap.json",
+  "style": "v2"
+}

@@ -1,0 +1,13 @@
+<view wx:if="{{loading}}" class="state">加载中…</view>
+
+<view wx:elif="{{article}}" class="article-page">
+  <image wx:if="{{article.cover}}" src="{{article.cover}}" mode="aspectFit" class="cover" />
+  <view class="content">
+    <view class="category">{{article.category}}</view>
+    <view class="title">{{article.title}}</view>
+    <view class="summary">{{article.summary}}</view>
+    <view class="body">
+      <view wx:for="{{paragraphs}}" wx:key="*this" class="paragraph">{{item}}</view>
+    </view>
+  </view>
+</view>

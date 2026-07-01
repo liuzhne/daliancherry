@@ -1,0 +1,4 @@
+{"_id":"level_normal","level":"normal","name":"普通会员","thresholdFen":0,"benefits":["基础积分","售后保障"],"sort":1}
+{"_id":"level_silver","level":"silver","name":"银卡会员","thresholdFen":50000,"benefits":["会员价","生日券","优先客服"],"sort":2}
+{"_id":"level_gold","level":"gold","name":"金卡会员","thresholdFen":150000,"benefits":["会员价","优先发货","专属复购券"],"sort":3}
+{"_id":"level_black","level":"black","name":"黑卡会员","thresholdFen":300000,"benefits":["会员价","优先发货","新品优先购"],"sort":4}

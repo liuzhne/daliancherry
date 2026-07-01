@@ -1,0 +1,96 @@
+<view wx:if="{{loading}}" class="state">加载中…</view>
+
+<view wx:else class="confirm">
+  <view class="card address-card" bindtap="chooseAddress">
+    <view wx:if="{{address}}">
+      <view class="address-head">{{address.name}} {{address.phone}}</view>
+      <view class="address-text">{{addressText}}</view>
+    </view>
+    <view wx:else class="address-empty">选择收货地址</view>
+    <view class="arrow">›</view>
+  </view>
+
+  <view class="card goods-list" wx:if="{{items.length > 0}}">
+    <view class="section-title">商品</view>
+    <view class="goods-card" wx:for="{{items}}" wx:key="skuId">
+      <view class="cover {{item.cover ? '' : 'placeholder-cover'}}">
+        <image wx:if="{{item.cover}}" src="{{item.cover}}" mode="aspectFill" class="cover-img" />
+        <view wx:else class="cover-ph">{{item.variety}}</view>
+      </view>
+      <view class="goods-info">
+        <view class="goods-title">{{item.title}}</view>
+        <view class="goods-meta">{{item.specText}}</view>
+        <view class="goods-meta">果径 {{item.gradeMm}} · 数量 ×{{item.qty}}</view>
+        <view wx:if="{{item.sku.batchId && item.batch}}" class="presale">
+          预售：{{item.batch.shipStart}} 至 {{item.batch.shipEnd}} 发货 · {{item.batch.payType || '全款'}}
+        </view>
+        <view wx:if="{{item.memberSavingText}}" class="member-save">{{item.memberSavingText}}</view>
+        <view class="goods-price">¥{{item.lineAmountText}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="card note-card">
+    <view class="label">订单备注</view>
+    <textarea class="note" maxlength="80" placeholder="选填，送礼留言或配送备注" bindinput="inputMessage" />
+  </view>
+
+  <view class="card coupon-card" bindtap="chooseCoupon">
+    <view class="coupon-label">优惠券</view>
+    <view class="coupon-value {{coupon ? 'active' : ''}}">{{couponText}}</view>
+    <view class="arrow">›</view>
+  </view>
+
+  <view class="card giftcard-card">
+    <view class="coupon-label">礼品卡</view>
+    <picker mode="selector" range="{{giftcards}}" range-key="label" disabled="{{isDepositOrder}}"
+            value="{{giftcardIndex}}" bindchange="pickGiftcard">
+      <view class="coupon-value {{giftcard ? 'active' : ''}}">{{giftcardText}}</view>
+    </picker>
+    <view class="arrow">›</view>
+  </view>
+
+  <view class="card amount-card">
+    <view class="amount-row">
+      <text>商品金额</text>
+      <text>¥{{amountText}}</text>
+    </view>
+    <view class="amount-row">
+      <text>运费</text>
+      <text>{{freightLoading ? '计算中…' : '¥' + freightText}}</text>
+    </view>
+    <view class="freight-rule">{{freightRuleText}}</view>
+    <view wx:if="{{discountFen > 0}}" class="amount-row discount">
+      <text>优惠券</text>
+      <text>-¥{{discountText}}</text>
+    </view>
+    <view wx:if="{{giftcardDeductFen > 0}}" class="amount-row discount">
+      <text>礼品卡</text>
+      <text>-¥{{giftcardDeductText}}</text>
+    </view>
+    <view wx:if="{{isDepositOrder}}" class="freight-rule deposit-rule">{{depositRuleText}}</view>
+    <view wx:if="{{isDepositOrder}}" class="amount-row">
+      <text>订单总额</text>
+      <text>¥{{totalDueText}}</text>
+    </view>
+    <view wx:if="{{isDepositOrder}}" class="amount-row discount">
+      <text>本次定金</text>
+      <text>¥{{depositText}}</text>
+    </view>
+    <view wx:if="{{isDepositOrder}}" class="amount-row">
+      <text>待付尾款</text>
+      <text>¥{{finalDueText}}</text>
+    </view>
+    <view class="amount-row total">
+      <text>{{isDepositOrder ? '本次应付' : '应付'}}</text>
+      <text class="price">¥{{payText}}</text>
+    </view>
+  </view>
+
+  <view class="submit-bar">
+    <view class="submit-price">¥{{payText}}</view>
+    <view class="submit-btn btn-primary {{submitting ? 'disabled' : ''}}" bindtap="submit">
+      {{submitting ? '提交中…' : (isDepositOrder ? '提交定金订单' : '提交订单')}}
+    </view>
+  </view>
+</view>

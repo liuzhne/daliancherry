@@ -1,0 +1,19 @@
+<view wx:if="{{loading}}" class="state">加载中…</view>
+
+<view wx:else class="review-list">
+  <view wx:for="{{list}}" wx:for-index="reviewIndex" wx:key="_id" class="card">
+    <view class="head">
+      <view class="rating">评分 {{item.rating}}.0</view>
+      <view class="status">{{item.statusText}}</view>
+    </view>
+    <view class="title">{{item.itemSnapshot.title}}</view>
+    <view class="meta">{{item.itemSnapshot.grade}} / {{item.itemSnapshot.pack}} · {{item.createdText}}</view>
+    <view wx:if="{{item.content}}" class="content">{{item.content}}</view>
+    <view wx:if="{{item.imageCount}}" class="image-link" data-index="{{reviewIndex}}" bindtap="previewImages">
+      查看晒单 {{item.imageCount}} 张
+    </view>
+    <view wx:if="{{item.auditNote}}" class="note">{{item.auditNote}}</view>
+  </view>
+
+  <view wx:if="{{list.length === 0}}" class="empty">暂无评价</view>
+</view>

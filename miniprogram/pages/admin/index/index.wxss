@@ -1,0 +1,704 @@
+.admin {
+  padding: 24rpx;
+}
+
+.login-panel {
+  margin-top: 120rpx;
+  padding: 36rpx 28rpx;
+  background: #fff;
+  border-radius: 16rpx;
+}
+
+.panel-title {
+  margin-bottom: 28rpx;
+  font-size: 34rpx;
+  font-weight: bold;
+}
+
+.key-input,
+.form-input {
+  height: 76rpx;
+  padding: 0 22rpx;
+  background: #f7f7f7;
+  border-radius: 12rpx;
+  font-size: 26rpx;
+  box-sizing: border-box;
+}
+
+.login-panel .btn {
+  margin-top: 28rpx;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 28rpx;
+  background: #fff;
+  border-radius: 16rpx;
+}
+
+.top-title {
+  font-size: 34rpx;
+  font-weight: bold;
+}
+
+.top-sub {
+  margin-top: 8rpx;
+  font-size: 24rpx;
+  color: #888;
+}
+
+.key-action,
+.refresh {
+  padding: 12rpx 20rpx;
+  color: #c0392b;
+  font-size: 24rpx;
+}
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8rpx;
+  margin: 24rpx 0;
+  padding: 8rpx;
+  background: #fff;
+  border-radius: 16rpx;
+}
+
+.tab {
+  flex: 1 0 30%;
+  height: 68rpx;
+  line-height: 68rpx;
+  text-align: center;
+  color: #777;
+  font-size: 26rpx;
+  border-radius: 12rpx;
+}
+
+.tab.active {
+  color: #fff;
+  background: #c0392b;
+  font-weight: bold;
+}
+
+.filter-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16rpx;
+  margin-bottom: 20rpx;
+}
+
+.filter-pickers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+}
+
+.select {
+  min-width: 180rpx;
+  height: 64rpx;
+  line-height: 64rpx;
+  padding: 0 24rpx;
+  background: #fff;
+  border-radius: 12rpx;
+  color: #333;
+  font-size: 26rpx;
+  box-sizing: border-box;
+}
+
+.batch-line {
+  color: #d35400;
+}
+
+.select.full {
+  width: 100%;
+}
+.select.static {
+  color: #777;
+}
+
+.state,
+.empty {
+  padding: 80rpx 0;
+  text-align: center;
+  color: #999;
+}
+
+.card {
+  margin-bottom: 20rpx;
+  padding: 24rpx;
+  background: #fff;
+  border-radius: 16rpx;
+}
+
+.card-head,
+.amount-row,
+.logistics {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.status {
+  color: #c0392b;
+  font-size: 26rpx;
+  font-weight: bold;
+}
+
+.muted {
+  color: #888;
+  font-size: 24rpx;
+}
+
+.title {
+  margin-top: 18rpx;
+  font-size: 30rpx;
+  font-weight: bold;
+  line-height: 1.35;
+}
+
+.inline-title {
+  flex: 1;
+  min-width: 0;
+  margin-top: 0;
+  margin-right: 18rpx;
+}
+
+.section-title {
+  margin-bottom: 18rpx;
+  font-size: 29rpx;
+  font-weight: bold;
+}
+
+.section-title.no-margin {
+  margin-bottom: 0;
+}
+
+.section-title.small {
+  margin-bottom: 14rpx;
+  font-size: 26rpx;
+}
+
+.line {
+  margin-top: 12rpx;
+  line-height: 1.45;
+}
+
+.amount-row {
+  margin-top: 18rpx;
+  padding-top: 16rpx;
+  border-top: 1rpx solid #f1f1f1;
+  font-size: 26rpx;
+}
+
+.logistics {
+  margin-top: 16rpx;
+  padding: 16rpx 18rpx;
+  background: #f7f7f7;
+  border-radius: 12rpx;
+  font-size: 24rpx;
+}
+
+.ship-form,
+.handle-form,
+.trace-form {
+  margin-top: 20rpx;
+}
+
+.ship-form .form-input,
+.trace-form .form-input {
+  margin-bottom: 16rpx;
+}
+
+.trace-form {
+  padding-top: 18rpx;
+  border-top: 1rpx solid #f1f1f1;
+}
+
+.trace-textarea {
+  min-height: 120rpx;
+}
+
+.bulk-ship-card {
+  background: #fffdf8;
+}
+
+.bulk-ship-textarea {
+  min-height: 180rpx;
+}
+
+.bulk-result {
+  margin-top: 16rpx;
+  color: #2c7a4b;
+  font-size: 24rpx;
+  line-height: 1.45;
+}
+
+.bulk-failed {
+  margin-top: 12rpx;
+  padding: 14rpx;
+  color: #8a3b2b;
+  background: #fff4f1;
+  border-radius: 12rpx;
+  font-size: 23rpx;
+  line-height: 1.45;
+}
+
+.bulk-failed-row {
+  padding: 6rpx 0;
+}
+
+.btn {
+  height: 76rpx;
+  line-height: 76rpx;
+  text-align: center;
+  font-size: 28rpx;
+}
+
+.action-btn {
+  width: 100%;
+}
+
+.reason {
+  margin-top: 18rpx;
+  padding: 18rpx;
+  background: #f9f2ef;
+  border-radius: 12rpx;
+  color: #5f4039;
+  line-height: 1.45;
+}
+
+.result {
+  margin-top: 14rpx;
+  color: #2c7a4b;
+  font-size: 26rpx;
+  line-height: 1.45;
+}
+
+.refund-line {
+  margin-top: 12rpx;
+  color: #c0392b;
+  font-size: 25rpx;
+  font-weight: bold;
+}
+
+.proofs {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 18rpx -8rpx 0;
+}
+
+.proof-img {
+  width: 148rpx;
+  height: 148rpx;
+  margin: 8rpx;
+  border-radius: 12rpx;
+  background: #eee;
+}
+
+.form-textarea {
+  width: 100%;
+  min-height: 160rpx;
+  margin: 16rpx 0;
+  padding: 18rpx 22rpx;
+  background: #f7f7f7;
+  border-radius: 12rpx;
+  font-size: 26rpx;
+  line-height: 1.4;
+  box-sizing: border-box;
+}
+
+.refund-field {
+  margin-bottom: 16rpx;
+}
+
+.log-target {
+  color: #333;
+  font-size: 27rpx;
+  font-weight: bold;
+  word-break: break-all;
+}
+
+.product-card {
+  padding-bottom: 10rpx;
+}
+
+.product-title {
+  max-width: 430rpx;
+  font-size: 30rpx;
+  font-weight: bold;
+  line-height: 1.35;
+}
+
+.sale-switch {
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+  color: #666;
+  font-size: 24rpx;
+}
+
+.sku-box {
+  margin-top: 20rpx;
+  padding-top: 20rpx;
+  border-top: 1rpx solid #f1f1f1;
+}
+
+.sku-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18rpx;
+}
+
+.sku-title {
+  flex: 1;
+  min-width: 0;
+  font-size: 27rpx;
+  font-weight: bold;
+}
+
+.field-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14rpx;
+  margin-top: 18rpx;
+}
+
+.mini-field {
+  min-width: 0;
+}
+
+.field-label {
+  margin-bottom: 8rpx;
+  color: #888;
+  font-size: 22rpx;
+}
+
+.top-label {
+  margin-top: 18rpx;
+}
+
+.mini-input,
+.mini-select {
+  height: 64rpx;
+  line-height: 64rpx;
+  padding: 0 18rpx;
+  background: #f7f7f7;
+  border-radius: 12rpx;
+  font-size: 25rpx;
+  box-sizing: border-box;
+}
+
+.compact {
+  height: 64rpx;
+  line-height: 64rpx;
+  margin-top: 16rpx;
+  font-size: 25rpx;
+}
+
+.batch-box {
+  margin-top: 18rpx;
+  padding: 18rpx;
+  background: #fff8ef;
+  border-radius: 12rpx;
+}
+
+.batch-title {
+  color: #b9772f;
+  font-size: 25rpx;
+  font-weight: bold;
+}
+
+.batch-grid {
+  margin-top: 14rpx;
+}
+
+.giftcard-issue {
+  margin-top: 20rpx;
+}
+
+.issued-card {
+  background: #f3fff8;
+}
+
+.giftcard-log-card {
+  padding-bottom: 12rpx;
+}
+
+.giftcard-log-row {
+  padding: 18rpx 0;
+  border-top: 1rpx solid #f1f1f1;
+}
+
+.giftcard-log-row:first-of-type {
+  border-top: 0;
+}
+
+.giftcard-log-main {
+  min-width: 0;
+}
+
+.giftcard-card-row {
+  padding: 20rpx 0;
+  border-top: 1rpx solid #f1f1f1;
+}
+
+.giftcard-card-row:first-of-type {
+  border-top: 0;
+}
+
+.strong-line {
+  color: #222;
+  font-weight: bold;
+}
+
+.refund-form {
+  margin-top: 14rpx;
+  padding: 16rpx;
+  background: #fafafa;
+  border-radius: 12rpx;
+}
+
+.compact-state {
+  padding: 34rpx 0;
+}
+
+.content-title {
+  margin-top: 28rpx;
+}
+
+.content-card .card-head {
+  align-items: flex-start;
+}
+
+.content-textarea {
+  min-height: 110rpx;
+}
+
+.article-textarea {
+  min-height: 260rpx;
+}
+
+.dashboard-meta {
+  margin-bottom: 18rpx;
+  color: #888;
+  font-size: 24rpx;
+}
+
+.metric-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14rpx;
+  margin-bottom: 16rpx;
+}
+
+.metric-tile {
+  min-height: 126rpx;
+  padding: 20rpx;
+  background: #fff;
+  border-radius: 16rpx;
+  box-sizing: border-box;
+}
+
+.metric {
+  min-height: 110rpx;
+  padding: 18rpx;
+  background: #fff7f4;
+  border-radius: 14rpx;
+  box-sizing: border-box;
+}
+
+.compact-metric-grid {
+  margin-top: 18rpx;
+}
+
+.reconcile-grid {
+  margin-top: 8rpx;
+}
+
+.readonly-field {
+  min-height: 64rpx;
+  line-height: 64rpx;
+  padding: 0 18rpx;
+  color: #333;
+  background: #f7f7f7;
+  border-radius: 12rpx;
+  font-size: 25rpx;
+  box-sizing: border-box;
+}
+
+.metric-grid.primary .metric-tile {
+  background: #fff7f4;
+}
+
+.metric-label,
+.mini-label {
+  color: #888;
+  font-size: 23rpx;
+}
+
+.metric-value {
+  margin-top: 16rpx;
+  color: #2d2d2d;
+  font-size: 36rpx;
+  font-weight: bold;
+  line-height: 1.1;
+  word-break: break-all;
+}
+
+.metric-unit {
+  margin-left: 4rpx;
+  font-size: 22rpx;
+  font-weight: normal;
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16rpx;
+}
+
+.dashboard-section {
+  margin-bottom: 16rpx;
+  padding: 24rpx;
+  background: #fff;
+  border-radius: 16rpx;
+  box-sizing: border-box;
+}
+
+.dashboard-section.full {
+  grid-column: 1 / -1;
+}
+
+.maintenance-section {
+  margin-bottom: 18rpx;
+}
+
+.maintenance-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18rpx;
+}
+
+.maintenance-title {
+  color: #333;
+  font-size: 27rpx;
+  font-weight: bold;
+}
+
+.maintenance-btn {
+  flex-shrink: 0;
+  min-width: 118rpx;
+  height: 60rpx;
+  line-height: 60rpx;
+  text-align: center;
+  color: #fff;
+  background: #c0392b;
+  border-radius: 10rpx;
+  font-size: 25rpx;
+}
+
+.maintenance-result {
+  margin-top: 16rpx;
+  color: #2c7a4b;
+  font-size: 24rpx;
+}
+
+.status-row,
+.summary-line,
+.alert-row,
+.recent-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16rpx;
+  padding: 14rpx 0;
+  border-top: 1rpx solid #f2f2f2;
+  font-size: 25rpx;
+}
+
+.status-row:first-of-type,
+.summary-line:first-of-type,
+.alert-row:first-of-type,
+.recent-row:first-of-type {
+  border-top: 0;
+}
+
+.status-row text:last-child,
+.summary-line text:last-child {
+  color: #c0392b;
+  font-weight: bold;
+}
+
+.inventory-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14rpx;
+}
+
+.inventory-grid > view {
+  min-height: 96rpx;
+  padding: 16rpx;
+  background: #f8f8f8;
+  border-radius: 12rpx;
+  box-sizing: border-box;
+}
+
+.mini-number {
+  margin-top: 10rpx;
+  color: #333;
+  font-size: 30rpx;
+  font-weight: bold;
+  line-height: 1.2;
+}
+
+.alert-list {
+  margin-top: 16rpx;
+}
+
+.alert-title,
+.recent-title {
+  color: #333;
+  font-size: 26rpx;
+  font-weight: bold;
+  line-height: 1.35;
+}
+
+.alert-stock {
+  flex-shrink: 0;
+  color: #d35400;
+  font-size: 24rpx;
+  font-weight: bold;
+}
+
+.level-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+  margin-top: 18rpx;
+  color: #666;
+  font-size: 24rpx;
+}
+
+.level-row text {
+  padding: 8rpx 14rpx;
+  background: #f8f8f8;
+  border-radius: 999rpx;
+}
+
+.recent-row {
+  align-items: flex-start;
+}
+
+.recent-side {
+  flex-shrink: 0;
+  text-align: right;
+}
+
+.compact-empty {
+  padding: 28rpx 0 12rpx;
+}

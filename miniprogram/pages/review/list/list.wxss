@@ -1,0 +1,21 @@
+.state,
+.empty { padding: 80rpx 0; text-align: center; color: #999; }
+.review-list { padding: 20rpx 24rpx; }
+.card {
+  margin-bottom: 20rpx;
+  padding: 24rpx;
+  background: #fff;
+  border-radius: 16rpx;
+}
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.rating { color: #f5a623; font-size: 26rpx; font-weight: bold; }
+.status { color: #999; font-size: 24rpx; }
+.title { margin-top: 16rpx; font-size: 29rpx; font-weight: bold; }
+.meta { margin-top: 8rpx; color: #888; font-size: 24rpx; }
+.content { margin-top: 16rpx; color: #444; font-size: 26rpx; line-height: 1.55; }
+.image-link { margin-top: 14rpx; color: #c0392b; font-size: 24rpx; }
+.note { margin-top: 14rpx; color: #e67e22; font-size: 24rpx; }

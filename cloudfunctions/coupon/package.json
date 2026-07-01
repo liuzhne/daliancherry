@@ -1,0 +1,9 @@
+{
+  "name": "coupon",
+  "version": "1.0.0",
+  "description": "优惠券领取、查询与下单可用券",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "latest"
+  }
+}

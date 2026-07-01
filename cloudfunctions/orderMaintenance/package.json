@@ -1,0 +1,9 @@
+{
+  "name": "orderMaintenance",
+  "version": "1.0.0",
+  "description": "订单维护：超时未支付取消与库存回补",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

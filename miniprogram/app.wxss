@@ -1,0 +1,30 @@
+page {
+  background: #f7f7f7;
+  color: #222;
+  font-size: 28rpx;
+}
+
+.price {
+  color: #c0392b;
+  font-weight: bold;
+}
+
+.tag {
+  display: inline-block;
+  padding: 2rpx 10rpx;
+  font-size: 20rpx;
+  color: #c0392b;
+  background: #fdecea;
+  border-radius: 6rpx;
+  margin: 0 8rpx 8rpx 0;
+}
+
+.placeholder-cover {
+  background: linear-gradient(135deg, #e74c3c, #c0392b);
+}
+
+.btn-primary {
+  background: #c0392b;
+  color: #fff;
+  border-radius: 999rpx;
+}

@@ -1,0 +1,56 @@
+.state { padding: 80rpx 0; text-align: center; color: #999; }
+.member-page { padding: 24rpx; }
+.hero {
+  padding: 36rpx 30rpx;
+  color: #fff;
+  background: linear-gradient(135deg, #2f7d62, #c0392b);
+  border-radius: 16rpx;
+}
+.level-name { font-size: 42rpx; font-weight: bold; }
+.level-sub { margin-top: 12rpx; font-size: 26rpx; opacity: 0.92; }
+.progress { margin-top: 28rpx; }
+.progress-bar {
+  height: 14rpx;
+  overflow: hidden;
+  border-radius: 999rpx;
+  background: rgba(255,255,255,0.28);
+}
+.progress-fill { height: 100%; border-radius: 999rpx; background: #fff6dc; }
+.progress-text { margin-top: 12rpx; font-size: 24rpx; opacity: 0.92; }
+.section {
+  margin-top: 22rpx;
+  padding: 28rpx 24rpx;
+  background: #fff;
+  border-radius: 16rpx;
+}
+.section-title { margin-bottom: 18rpx; font-size: 30rpx; font-weight: bold; }
+.benefit-list { display: flex; flex-wrap: wrap; gap: 12rpx; }
+.benefit {
+  padding: 10rpx 16rpx;
+  color: #8a5a00;
+  background: #fff6dc;
+  border-radius: 999rpx;
+  font-size: 24rpx;
+}
+.level-row,
+.log-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18rpx 0;
+  border-top: 1rpx solid #f2f2f2;
+}
+.level-row:first-of-type,
+.log-row:first-of-type { border-top: 0; }
+.row-title { font-size: 27rpx; color: #333; }
+.row-sub { margin-top: 8rpx; font-size: 23rpx; color: #888; }
+.row-tag {
+  padding: 8rpx 16rpx;
+  color: #999;
+  background: #f4f4f4;
+  border-radius: 999rpx;
+  font-size: 23rpx;
+}
+.row-tag.active { color: #fff; background: #c0392b; }
+.points { color: #c0392b; font-size: 30rpx; font-weight: bold; }
+.empty { padding: 36rpx 0; text-align: center; color: #999; font-size: 25rpx; }

@@ -1,0 +1,45 @@
+<view class="cart-page">
+  <view wx:if="{{loading}}" class="state">加载中…</view>
+
+  <block wx:else>
+    <view wx:for="{{list}}" wx:for-index="cartIndex" wx:key="_id" class="cart-card">
+      <view class="check {{item.selected ? 'on' : ''}} {{item.disabled ? 'disabled' : ''}}"
+            data-index="{{cartIndex}}" bindtap="toggleItem"></view>
+      <view class="cover {{item.cover ? '' : 'placeholder-cover'}}">
+        <image wx:if="{{item.cover}}" src="{{item.cover}}" mode="aspectFill" class="cover-img" />
+        <view wx:else class="cover-ph">{{item.variety}}</view>
+      </view>
+      <view class="item-info">
+        <view class="title">{{item.title}}</view>
+        <view class="meta">{{item.specText}}</view>
+        <view wx:if="{{item.memberSavingText}}" class="member-save">{{item.memberSavingText}}</view>
+        <view wx:if="{{item.warningText}}" class="warning">{{item.warningText}}</view>
+        <view class="item-foot">
+          <view class="price">¥{{item.priceText}}</view>
+          <view class="stepper">
+            <view class="step" data-index="{{cartIndex}}" data-delta="-1" bindtap="changeQty">−</view>
+            <view class="qty">{{item.qty}}</view>
+            <view class="step" data-index="{{cartIndex}}" data-delta="1" bindtap="changeQty">+</view>
+          </view>
+        </view>
+      </view>
+      <view class="remove" data-index="{{cartIndex}}" bindtap="removeItem">移出</view>
+    </view>
+
+    <view wx:if="{{list.length === 0}}" class="empty">
+      <view class="empty-text">购物车为空</view>
+      <view class="empty-sub">把常买的樱桃先加入购物车，再一起结算</view>
+      <view class="empty-btn btn-primary" bindtap="goHome">去逛逛</view>
+    </view>
+  </block>
+
+  <view wx:if="{{!loading && list.length > 0}}" class="checkout-bar">
+    <view class="check all {{selectedAll ? 'on' : ''}}" bindtap="toggleAll"></view>
+    <view class="all-text" bindtap="toggleAll">全选</view>
+    <view class="summary">
+      <view class="summary-price">¥{{selectedAmountText}}</view>
+      <view class="summary-sub">已选 {{selectedCount}} 件</view>
+    </view>
+    <view class="checkout-btn btn-primary" bindtap="checkout">结算</view>
+  </view>
+</view>

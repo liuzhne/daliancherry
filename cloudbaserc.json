@@ -1,0 +1,28 @@
+{
+  "$schema": "https://static.cloudbase.net/cli/cloudbaserc.schema.json",
+  "envId": "cloud1-d8g8virdbc88d96a0",
+  "functionRoot": "./cloudfunctions",
+  "functions": [
+    { "name": "login", "type": "Event", "handler": "index.main", "timeout": 3, "runtime": "Nodejs16.13", "memorySize": 256, "installDependency": true },
+    { "name": "address", "type": "Event", "handler": "index.main", "timeout": 5, "runtime": "Nodejs16.13", "memorySize": 256, "installDependency": true },
+    { "name": "cart", "type": "Event", "handler": "index.main", "timeout": 5, "runtime": "Nodejs16.13", "memorySize": 256, "installDependency": true },
+    { "name": "shipping", "type": "Event", "handler": "index.main", "timeout": 5, "runtime": "Nodejs16.13", "memorySize": 256, "installDependency": true },
+    { "name": "product", "type": "Event", "handler": "index.main", "timeout": 5, "runtime": "Nodejs16.13", "memorySize": 256, "installDependency": true },
+    { "name": "createOrder", "type": "Event", "handler": "index.main", "timeout": 10, "runtime": "Nodejs16.13", "memorySize": 256, "installDependency": true },
+    { "name": "pay", "type": "Event", "handler": "index.main", "timeout": 10, "runtime": "Nodejs16.13", "memorySize": 256, "installDependency": true },
+    { "name": "order", "type": "Event", "handler": "index.main", "timeout": 5, "runtime": "Nodejs16.13", "memorySize": 256, "installDependency": true },
+    { "name": "cancelOrder", "type": "Event", "handler": "index.main", "timeout": 5, "runtime": "Nodejs16.13", "memorySize": 256, "installDependency": true },
+    { "name": "shipOrder", "type": "Event", "handler": "index.main", "timeout": 10, "runtime": "Nodejs16.13", "memorySize": 256, "installDependency": true },
+    { "name": "logistics", "type": "Event", "handler": "index.main", "timeout": 5, "runtime": "Nodejs16.13", "memorySize": 256, "installDependency": true },
+    { "name": "dashboard", "type": "Event", "handler": "index.main", "timeout": 10, "runtime": "Nodejs16.13", "memorySize": 256, "installDependency": true },
+    { "name": "adminLog", "type": "Event", "handler": "index.main", "timeout": 5, "runtime": "Nodejs16.13", "memorySize": 256, "installDependency": true },
+    { "name": "coupon", "type": "Event", "handler": "index.main", "timeout": 5, "runtime": "Nodejs16.13", "memorySize": 256, "installDependency": true },
+    { "name": "settings", "type": "Event", "handler": "index.main", "timeout": 5, "runtime": "Nodejs16.13", "memorySize": 256, "installDependency": true },
+    { "name": "content", "type": "Event", "handler": "index.main", "timeout": 5, "runtime": "Nodejs16.13", "memorySize": 256, "installDependency": true },
+    { "name": "member", "type": "Event", "handler": "index.main", "timeout": 5, "runtime": "Nodejs16.13", "memorySize": 256, "installDependency": true },
+    { "name": "aftersale", "type": "Event", "handler": "index.main", "timeout": 10, "runtime": "Nodejs16.13", "memorySize": 256, "installDependency": true },
+    { "name": "review", "type": "Event", "handler": "index.main", "timeout": 10, "runtime": "Nodejs16.13", "memorySize": 256, "installDependency": true },
+    { "name": "orderMaintenance", "type": "Event", "handler": "index.main", "timeout": 10, "runtime": "Nodejs16.13", "memorySize": 256, "installDependency": true },
+    { "name": "giftcard", "type": "Event", "handler": "index.main", "timeout": 10, "runtime": "Nodejs16.13", "memorySize": 256, "installDependency": true }
+  ]
+}

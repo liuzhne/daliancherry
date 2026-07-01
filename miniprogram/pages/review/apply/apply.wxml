@@ -1,0 +1,41 @@
+<view wx:if="{{loading}}" class="state">加载中…</view>
+
+<view wx:else class="apply">
+  <view class="card">
+    <view class="section-title">评价商品</view>
+    <view class="title">{{itemTitle}}</view>
+    <view class="meta">{{itemSpec}} · 实付 ¥{{payText}}</view>
+  </view>
+
+  <view class="card">
+    <view class="section-title">评分</view>
+    <view class="stars">
+      <view wx:for="{{ratingItems}}" wx:key="*this"
+            data-rating="{{item}}" bindtap="selectRating"
+            class="star {{item <= rating ? 'on' : ''}}">★</view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="section-title">评价内容</view>
+    <textarea class="content" maxlength="500" placeholder="口感、包装、到货状态，都可以写下来" bindinput="inputContent" />
+  </view>
+
+  <view class="card">
+    <view class="section-title">晒单图片</view>
+    <view class="proofs">
+      <view class="proof" wx:for="{{images}}" wx:key="*this">
+        <image src="{{item}}" mode="aspectFill" class="proof-img" />
+        <view class="remove" data-index="{{index}}" bindtap="removeImage">×</view>
+      </view>
+      <view wx:if="{{images.length < 6}}" class="add" bindtap="chooseProof">+</view>
+    </view>
+    <view class="hint">最多 6 张，可上传开箱、果径、果面状态。</view>
+  </view>
+
+  <view class="submit-bar">
+    <view class="submit-btn btn-primary {{submitting ? 'disabled' : ''}}" bindtap="submit">
+      {{submitting ? '提交中…' : '提交评价'}}
+    </view>
+  </view>
+</view>

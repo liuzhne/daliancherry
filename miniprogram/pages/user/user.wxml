@@ -1,0 +1,26 @@
+<view class="user">
+  <view class="profile">
+    <view class="avatar {{user ? '' : 'placeholder-cover'}}">
+      <image wx:if="{{user && user.avatarUrl}}" src="{{user.avatarUrl}}" class="avatar-img" />
+      <text wx:else class="avatar-ph">🍒</text>
+    </view>
+    <view wx:if="{{user}}" class="profile-info">
+      <view class="nick">{{user.nickName}}</view>
+      <view class="level">{{levelText}} · 积分 {{user.points}}</view>
+    </view>
+    <view wx:else class="profile-info">
+      <view class="nick">未登录</view>
+      <view class="login-btn btn-primary" bindtap="login">微信登录</view>
+    </view>
+  </view>
+
+  <view class="menu">
+    <view class="menu-item" wx:for="{{menus}}" wx:key="key"
+          data-key="{{item.key}}" data-name="{{item.name}}" bindtap="tapMenu">
+      <text class="menu-name">{{item.name}}</text>
+      <text class="menu-arrow">›</text>
+    </view>
+  </view>
+
+  <view class="footer">真正鲜 · 大连樱桃 · 真正鲜</view>
+</view>

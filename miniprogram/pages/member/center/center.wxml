@@ -1,0 +1,47 @@
+<view wx:if="{{loading}}" class="state">加载中…</view>
+
+<view wx:else class="member-page">
+  <view class="hero">
+    <view class="level-name">{{level.name}}</view>
+    <view class="level-sub">积分 {{user.points || 0}} · 累计消费 ¥{{paidText}}</view>
+    <view wx:if="{{nextLevel}}" class="progress">
+      <view class="progress-bar">
+        <view class="progress-fill" style="width: {{progressPercent}}%;"></view>
+      </view>
+      <view class="progress-text">距 {{nextLevel.name}} 还差 ¥{{remainText}}</view>
+    </view>
+    <view wx:else class="progress-text">已达最高会员等级</view>
+  </view>
+
+  <view class="section">
+    <view class="section-title">当前权益</view>
+    <view class="benefit-list">
+      <view class="benefit" wx:for="{{level.benefits}}" wx:key="*this">{{item}}</view>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-title">等级规则</view>
+    <view class="level-row" wx:for="{{levels}}" wx:key="level">
+      <view>
+        <view class="row-title">{{item.name}}</view>
+        <view class="row-sub">累计消费 ¥{{item.thresholdText}}</view>
+      </view>
+      <view class="row-tag {{level.level === item.level ? 'active' : ''}}">
+        {{level.level === item.level ? '当前' : '达标'}}
+      </view>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-title">积分流水</view>
+    <view wx:for="{{logs}}" wx:key="_id" class="log-row">
+      <view>
+        <view class="row-title">{{item.remark || '积分变动'}}</view>
+        <view class="row-sub">{{item.createdText}}</view>
+      </view>
+      <view class="points">{{item.changeText}}</view>
+    </view>
+    <view wx:if="{{logs.length === 0}}" class="empty">暂无积分流水</view>
+  </view>
+</view>

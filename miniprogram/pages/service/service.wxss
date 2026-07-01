@@ -1,0 +1,111 @@
+.service-page {
+  padding: 24rpx;
+}
+
+.hero {
+  padding: 34rpx 28rpx;
+  color: #fff;
+  background: #c0392b;
+  border-radius: 16rpx;
+}
+
+.hero-title {
+  font-size: 36rpx;
+  font-weight: bold;
+}
+
+.hero-sub {
+  margin-top: 10rpx;
+  font-size: 25rpx;
+  opacity: 0.9;
+}
+
+.panel {
+  margin-top: 22rpx;
+  padding: 26rpx 24rpx;
+  background: #fff;
+  border-radius: 16rpx;
+}
+
+.section-title {
+  margin-bottom: 18rpx;
+  color: #333;
+  font-size: 30rpx;
+  font-weight: bold;
+}
+
+.contact-btn {
+  height: 76rpx;
+  line-height: 76rpx;
+  margin: 0 0 16rpx;
+  border-radius: 12rpx;
+  font-size: 28rpx;
+}
+
+.contact-btn::after {
+  border: 0;
+}
+
+.primary {
+  color: #fff;
+  background: #c0392b;
+}
+
+.contact-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20rpx;
+  padding: 22rpx 0;
+  border-top: 1rpx solid #f1f1f1;
+}
+
+.row-title {
+  color: #333;
+  font-size: 28rpx;
+  font-weight: bold;
+}
+
+.row-sub {
+  margin-top: 8rpx;
+  color: #888;
+  font-size: 24rpx;
+}
+
+.row-action {
+  flex-shrink: 0;
+  min-width: 92rpx;
+  height: 54rpx;
+  line-height: 54rpx;
+  text-align: center;
+  color: #c0392b;
+  background: #fff3f1;
+  border-radius: 10rpx;
+  font-size: 24rpx;
+}
+
+.promise {
+  padding: 18rpx;
+  color: #5f4039;
+  background: #fff7f4;
+  border-radius: 12rpx;
+  font-size: 26rpx;
+  line-height: 1.5;
+}
+
+.quick-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16rpx;
+  margin-top: 20rpx;
+}
+
+.quick-btn {
+  height: 72rpx;
+  line-height: 72rpx;
+  text-align: center;
+  color: #555;
+  background: #f5f5f5;
+  border-radius: 12rpx;
+  font-size: 27rpx;
+}

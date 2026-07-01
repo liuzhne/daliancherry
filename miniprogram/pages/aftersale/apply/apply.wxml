@@ -1,0 +1,32 @@
+<view wx:if="{{loading}}" class="state">加载中…</view>
+
+<view wx:else class="apply">
+  <view class="card">
+    <view class="section-title">申请订单</view>
+    <view class="title">{{itemTitle}}</view>
+    <view class="meta">{{itemSpec}} · 实付 ¥{{payText}}</view>
+  </view>
+
+  <view class="card">
+    <view class="section-title">情况说明</view>
+    <textarea class="reason" maxlength="300" placeholder="请说明坏果数量、签收时间、包装状态等" bindinput="inputReason" />
+  </view>
+
+  <view class="card">
+    <view class="section-title">举证图片</view>
+    <view class="proofs">
+      <view class="proof" wx:for="{{images}}" wx:key="*this">
+        <image src="{{item}}" mode="aspectFill" class="proof-img" />
+        <view class="remove" data-index="{{index}}" bindtap="removeImage">×</view>
+      </view>
+      <view wx:if="{{images.length < 6}}" class="add" bindtap="chooseProof">+</view>
+    </view>
+    <view class="hint">最多 6 张，建议包含坏果近照、整体包装和快递面单。</view>
+  </view>
+
+  <view class="submit-bar">
+    <view class="submit-btn btn-primary {{submitting ? 'disabled' : ''}}" bindtap="submit">
+      {{submitting ? '提交中…' : '提交申请'}}
+    </view>
+  </view>
+</view>

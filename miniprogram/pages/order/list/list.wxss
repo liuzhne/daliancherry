@@ -1,0 +1,66 @@
+.orders { padding: 20rpx 24rpx; }
+.status-tabs {
+  width: 100%;
+  margin-bottom: 18rpx;
+  white-space: nowrap;
+}
+.tabs-inner {
+  display: inline-flex;
+  gap: 14rpx;
+  min-width: 100%;
+}
+.status-tab {
+  height: 60rpx;
+  line-height: 60rpx;
+  padding: 0 24rpx;
+  color: #666;
+  background: #fff;
+  border-radius: 999rpx;
+  font-size: 26rpx;
+}
+.status-tab.active {
+  color: #fff;
+  background: #c0392b;
+  font-weight: bold;
+}
+.state { padding: 80rpx 0; text-align: center; color: #999; }
+.order-card {
+  margin-bottom: 20rpx;
+  padding: 24rpx;
+  background: #fff;
+  border-radius: 16rpx;
+}
+.order-head,
+.order-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.order-time { font-size: 24rpx; color: #999; }
+.order-status { font-size: 26rpx; color: #c0392b; font-weight: bold; }
+.order-body { display: flex; margin-top: 24rpx; }
+.cover {
+  width: 140rpx;
+  height: 140rpx;
+  flex: 0 0 140rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12rpx;
+  overflow: hidden;
+}
+.cover-img { width: 100%; height: 100%; }
+.cover-ph { color: #fff; font-size: 26rpx; font-weight: bold; }
+.order-info { flex: 1; min-width: 0; margin-left: 20rpx; }
+.title { font-size: 28rpx; font-weight: bold; line-height: 1.35; }
+.spec,
+.type { margin-top: 10rpx; font-size: 24rpx; color: #777; }
+.order-foot {
+  margin-top: 22rpx;
+  padding-top: 18rpx;
+  border-top: 1rpx solid #f0f0f0;
+  font-size: 26rpx;
+}
+.empty { padding: 120rpx 0; text-align: center; color: #999; }
+.empty-title { margin-bottom: 32rpx; font-size: 30rpx; }
+.empty-btn { display: inline-block; padding: 18rpx 56rpx; font-size: 28rpx; }

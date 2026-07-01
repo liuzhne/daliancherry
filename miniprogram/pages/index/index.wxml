@@ -1,0 +1,71 @@
+<view class="home">
+  <view class="hero">
+    <image src="{{brandImage}}" mode="aspectFit" class="brand-img" />
+    <view class="hero-copy">
+      <view class="hero-title">真正鲜</view>
+      <view class="hero-sub">{{slogan}}</view>
+      <view class="hero-tags">
+        <text class="hero-tag">产地直发</text>
+        <text class="hero-tag">冷链到家</text>
+        <text class="hero-tag">坏果包赔</text>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{loading}}" class="state">加载中…</view>
+
+  <swiper wx:if="{{banners.length > 0}}" class="banner-swiper" indicator-dots autoplay circular>
+    <swiper-item wx:for="{{banners}}" wx:for-index="bannerIndex" wx:key="_id">
+      <view class="banner" data-index="{{bannerIndex}}" bindtap="tapBanner">
+        <image wx:if="{{item.image}}" src="{{item.image}}" mode="aspectFit" class="banner-img" />
+        <view class="banner-copy">
+          <view class="banner-title">{{item.title}}</view>
+          <view class="banner-sub">{{item.subtitle}}</view>
+        </view>
+      </view>
+    </swiper-item>
+  </swiper>
+
+  <view wx:if="{{articles.length > 0}}" class="content-section">
+    <view class="section-head">
+      <view class="section-title">产地与挑选</view>
+      <view class="section-sub">当季樱桃指南</view>
+    </view>
+    <view wx:for="{{articles}}" wx:key="_id" class="article-card" data-id="{{item._id}}" bindtap="goArticle">
+      <image wx:if="{{item.cover}}" src="{{item.cover}}" mode="aspectFill" class="article-cover" />
+      <view class="article-main">
+        <view class="article-category">{{item.category}}</view>
+        <view class="article-title">{{item.title}}</view>
+        <view class="article-summary">{{item.summary}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="section-head goods-head">
+    <view class="section-title">当季商品</view>
+    <view class="section-sub">分级定价 · 新鲜到家</view>
+  </view>
+
+  <view class="goods-list">
+    <view class="goods-card" wx:for="{{list}}" wx:key="_id" bindtap="goDetail" data-id="{{item._id}}">
+      <view class="cover {{item.cover ? '' : 'placeholder-cover'}}">
+        <image wx:if="{{item.cover}}" src="{{item.cover}}" mode="aspectFill" class="cover-img" />
+        <view wx:else class="cover-ph-text">{{item.variety}}</view>
+        <view wx:if="{{item.isPresale}}" class="presale-badge">预售</view>
+      </view>
+      <view class="goods-info">
+        <view class="goods-title">{{item.title}}</view>
+        <view class="goods-origin">{{item.origin}}</view>
+        <view class="goods-tags">
+          <text class="tag" wx:for="{{item.tags}}" wx:for-item="t" wx:key="*this">{{t}}</text>
+        </view>
+        <view class="goods-bottom">
+          <text class="price">¥{{item.priceText}}<text class="price-from">起</text></text>
+          <text class="sales">已售{{item.sales}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{!loading && list.length === 0}}" class="state">暂无商品，请先导入种子数据（database/seed）</view>
+</view>

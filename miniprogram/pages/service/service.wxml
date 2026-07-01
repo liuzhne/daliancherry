@@ -1,0 +1,34 @@
+<view class="service-page">
+  <view class="hero">
+    <view class="hero-title">真正鲜客服</view>
+    <view class="hero-sub">服务时间 {{support.serviceHours}}</view>
+  </view>
+
+  <view class="panel">
+    <view class="section-title">联系渠道</view>
+    <button class="contact-btn primary" open-type="contact">微信客服</button>
+    <view class="contact-row" bindtap="callPhone">
+      <view>
+        <view class="row-title">客服电话</view>
+        <view class="row-sub">{{support.phone || '暂未配置'}}</view>
+      </view>
+      <view class="row-action">拨打</view>
+    </view>
+    <view class="contact-row" bindtap="copyWechat">
+      <view>
+        <view class="row-title">客服微信</view>
+        <view class="row-sub">{{support.wechat || '暂未配置'}}</view>
+      </view>
+      <view class="row-action">复制</view>
+    </view>
+  </view>
+
+  <view class="panel">
+    <view class="section-title">售后处理</view>
+    <view class="promise">{{support.promise}}</view>
+    <view class="quick-actions">
+      <view class="quick-btn" bindtap="goOrders">选择订单</view>
+      <view class="quick-btn primary" bindtap="goAftersales">售后记录</view>
+    </view>
+  </view>
+</view>

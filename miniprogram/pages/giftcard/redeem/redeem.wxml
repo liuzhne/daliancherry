@@ -1,0 +1,31 @@
+<view wx:if="{{loading}}" class="state">加载中…</view>
+
+<view wx:else class="redeem-page">
+  <view class="card product">
+    <view class="section-title">{{card.title}}</view>
+    <view class="line">{{card.skuSnapshot.title}}</view>
+    <view class="line muted">{{specText}} ×{{card.qty}}</view>
+    <view wx:if="{{card.expiresAt}}" class="line muted">有效期至 {{card.expiresAt}}</view>
+  </view>
+
+  <view class="card address-card" bindtap="chooseAddress">
+    <view wx:if="{{address}}">
+      <view class="address-head">{{address.name}} {{address.phone}}</view>
+      <view class="address-text">{{addressText}}</view>
+    </view>
+    <view wx:else class="address-empty">选择收货地址</view>
+    <view class="arrow">›</view>
+  </view>
+
+  <view class="card">
+    <view class="label">提货备注</view>
+    <textarea class="note" maxlength="80" placeholder="选填，送礼留言或配送备注" bindinput="inputMessage" />
+  </view>
+
+  <view class="submit-bar">
+    <view class="submit-info">礼品卡抵扣</view>
+    <view class="submit-btn btn-primary {{redeeming ? 'disabled' : ''}}" bindtap="redeem">
+      {{redeeming ? '提交中…' : '确认提货'}}
+    </view>
+  </view>
+</view>

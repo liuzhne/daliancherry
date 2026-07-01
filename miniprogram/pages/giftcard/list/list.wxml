@@ -1,0 +1,102 @@
+<view class="giftcard-page">
+  <view wx:if="{{shareToken}}" class="claim-card">
+    <view class="section-title">收到一张真正鲜礼品卡</view>
+    <view class="tip">领取后会自动绑定到当前微信账号，可在普通订单中抵扣或用于提货。</view>
+    <view class="btn btn-primary bind-btn" bindtap="claimSharedCard">{{claimingShare ? '领取中…' : '领取礼品卡'}}</view>
+  </view>
+
+  <view class="bind-card">
+    <view class="section-title">绑定礼品卡</view>
+    <input class="input" value="{{cardNo}}" placeholder="卡号" bindinput="inputCardNo" />
+    <input class="input" value="{{secret}}" placeholder="卡密" password bindinput="inputSecret" />
+    <view class="btn btn-primary bind-btn" bindtap="bindCard">{{binding ? '绑定中…' : '绑定'}}</view>
+  </view>
+
+  <view class="buy-card">
+    <view class="section-title">购买储值卡</view>
+    <view class="amount-options">
+      <view wx:for="{{purchaseOptions}}" wx:key="amountFen"
+            class="amount-option {{purchaseAmountFen === item.amountFen && !customAmount ? 'active' : ''}}"
+            data-amount-fen="{{item.amountFen}}" bindtap="choosePurchaseAmount">
+        {{item.label}}
+      </view>
+    </view>
+    <input class="input" type="digit" value="{{customAmount}}" placeholder="自定义金额（元）" bindinput="inputCustomAmount" />
+    <view class="btn btn-primary bind-btn" bindtap="createPurchaseOrder">{{buying ? '创建中…' : '创建购买订单'}}</view>
+    <view class="tip">支付成功后自动生成可赠送的卡号和卡密。</view>
+  </view>
+
+  <view wx:if="{{loading}}" class="state">加载中…</view>
+
+  <block wx:else>
+    <view wx:if="{{purchased.length > 0}}" class="section-title list-title">我购买的待赠卡</view>
+    <view wx:for="{{purchased}}" wx:for-item="purchase" wx:for-index="purchaseIndex" wx:key="_id" class="card purchased-card">
+      <view class="card-head">
+        <view class="title">{{purchase.title}}</view>
+        <view class="status {{purchase.status}}">{{purchase.statusText}}</view>
+      </view>
+      <view class="balance-line">面额 ¥{{purchase.balanceText}}</view>
+      <view class="line muted">{{purchase.createdText}}</view>
+      <block wx:if="{{purchase.canShare}}">
+        <view class="secret-box">
+          <view>
+            <view class="secret-label">卡号</view>
+            <view class="secret-value">{{purchase.cardNo}}</view>
+          </view>
+          <view class="copy-btn" data-index="{{purchaseIndex}}" data-field="cardNo" bindtap="copyPurchased">复制</view>
+        </view>
+        <view class="secret-box">
+          <view>
+            <view class="secret-label">卡密</view>
+            <view class="secret-value">{{purchase.secret}}</view>
+          </view>
+          <view class="copy-btn" data-index="{{purchaseIndex}}" data-field="secret" bindtap="copyPurchased">复制</view>
+        </view>
+        <view class="line muted">可复制卡号卡密给收礼人手动绑定，也可生成微信赠送卡片。</view>
+        <view wx:if="{{!purchase.shareReady}}" class="btn btn-primary action"
+              data-index="{{purchaseIndex}}" bindtap="prepareGiftShare">
+          {{sharingIndex === purchaseIndex ? '生成中…' : '生成微信赠送卡片'}}
+        </view>
+        <button wx:else class="btn btn-primary action share-button" open-type="share"
+                data-index="{{purchaseIndex}}">
+          发给微信好友
+        </button>
+        <view wx:if="{{purchase.shareReady}}" class="line muted">赠送卡片有效期至 {{purchase.shareExpiresText}}</view>
+      </block>
+      <view wx:else class="line muted">支付完成且未被绑定的储值卡会显示卡号和卡密。</view>
+      <view wx:if="{{purchase.purchaseOrderId}}" class="btn ghost action" data-order-id="{{purchase.purchaseOrderId}}" bindtap="viewOrder">查看购买订单</view>
+    </view>
+
+    <view class="section-title list-title">已绑定礼品卡</view>
+    <view wx:for="{{list}}" wx:key="_id" class="card">
+      <view class="card-head">
+        <view class="title">{{item.title}}</view>
+        <view class="status {{item.status}}">{{item.statusText}}</view>
+      </view>
+      <view class="line muted">{{item.maskedCardNo}}</view>
+      <view class="line">{{item.typeText}}</view>
+      <block wx:if="{{item.type === 'balance'}}">
+        <view class="balance-line">余额 ¥{{item.balanceText}}</view>
+      </block>
+      <block wx:else>
+        <view class="line">{{item.skuSnapshot.title}}</view>
+        <view class="line muted">{{item.specText}} ×{{item.qty}}</view>
+      </block>
+      <view wx:if="{{item.expiresAt}}" class="line muted">有效期至 {{item.expiresAt}}</view>
+      <view wx:if="{{item.recentLogs.length > 0}}" class="log-box">
+        <view class="log-title">最近流水</view>
+        <view wx:for="{{item.recentLogs}}" wx:for-item="log" wx:key="_id" class="log-row">
+          <view>
+            <view class="log-name">{{log.typeText}}</view>
+            <view wx:if="{{log.detailText}}" class="log-detail">{{log.detailText}}</view>
+          </view>
+          <view class="log-time">{{log.createdText}}</view>
+        </view>
+      </view>
+      <view wx:if="{{item.canRedeem}}" class="btn btn-primary action" data-id="{{item._id}}" bindtap="redeem">去提货</view>
+      <view wx:if="{{item.redeemedOrderId}}" class="btn ghost action" data-order-id="{{item.redeemedOrderId}}" bindtap="viewOrder">查看订单</view>
+    </view>
+
+    <view wx:if="{{list.length === 0}}" class="empty">暂无已绑定礼品卡</view>
+  </block>
+</view>

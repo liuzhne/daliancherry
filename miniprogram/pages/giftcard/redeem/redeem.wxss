@@ -1,0 +1,40 @@
+.state { padding: 80rpx 0; text-align: center; color: #999; }
+.redeem-page { padding: 20rpx 24rpx 140rpx; }
+.card {
+  margin-bottom: 20rpx;
+  padding: 28rpx 24rpx;
+  background: #fff;
+  border-radius: 16rpx;
+}
+.section-title { margin-bottom: 18rpx; font-size: 30rpx; font-weight: bold; }
+.line { margin-top: 10rpx; font-size: 26rpx; line-height: 1.45; }
+.muted { color: #777; }
+.address-card { position: relative; padding-right: 60rpx; }
+.address-head { font-size: 30rpx; font-weight: bold; }
+.address-text { margin-top: 12rpx; font-size: 26rpx; color: #666; line-height: 1.5; }
+.address-empty { font-size: 30rpx; color: #c0392b; }
+.arrow {
+  position: absolute;
+  right: 24rpx;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #bbb;
+  font-size: 44rpx;
+}
+.label { font-size: 26rpx; color: #666; margin-bottom: 12rpx; }
+.note { width: 100%; min-height: 120rpx; font-size: 26rpx; line-height: 1.5; }
+.submit-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 110rpx;
+  display: flex;
+  align-items: center;
+  padding: 0 24rpx;
+  background: #fff;
+  box-shadow: 0 -2rpx 12rpx rgba(0,0,0,0.06);
+}
+.submit-info { flex: 1; color: #2f7d62; font-size: 30rpx; font-weight: bold; }
+.submit-btn { padding: 20rpx 56rpx; font-size: 30rpx; }
+.submit-btn.disabled { opacity: 0.6; }

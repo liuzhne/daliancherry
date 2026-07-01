@@ -1,0 +1,9 @@
+{
+  "name": "logistics",
+  "version": "1.0.0",
+  "description": "物流轨迹查询与运营维护",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

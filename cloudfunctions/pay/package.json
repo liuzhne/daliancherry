@@ -1,0 +1,9 @@
+{
+  "name": "pay",
+  "version": "1.0.0",
+  "description": "微信支付发起与开发环境支付标记",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

@@ -1,0 +1,67 @@
+.state { padding: 80rpx 0; text-align: center; color: #999; }
+.edit-page { padding: 20rpx 24rpx 140rpx; }
+.card {
+  margin-bottom: 20rpx;
+  padding: 0 24rpx;
+  background: #fff;
+  border-radius: 16rpx;
+}
+.field {
+  padding: 24rpx 0;
+  border-bottom: 1rpx solid #f1f1f1;
+}
+.field.last { border-bottom: none; }
+.label { margin-bottom: 12rpx; color: #666; font-size: 25rpx; }
+.input {
+  height: 52rpx;
+  color: #222;
+  font-size: 30rpx;
+}
+.region {
+  min-height: 52rpx;
+  line-height: 52rpx;
+  color: #222;
+  font-size: 30rpx;
+}
+.empty-region { color: #999; }
+.textarea {
+  width: 100%;
+  min-height: 150rpx;
+  color: #222;
+  font-size: 28rpx;
+  line-height: 1.5;
+}
+.default-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24rpx;
+}
+.default-title { font-size: 28rpx; font-weight: bold; }
+.default-sub { margin-top: 8rpx; color: #999; font-size: 24rpx; }
+.submit-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  gap: 18rpx;
+  padding: 18rpx 24rpx;
+  background: #fff;
+  box-shadow: 0 -2rpx 12rpx rgba(0,0,0,0.06);
+}
+.delete-btn,
+.save-btn {
+  height: 76rpx;
+  line-height: 76rpx;
+  text-align: center;
+  font-size: 30rpx;
+  border-radius: 999rpx;
+}
+.delete-btn {
+  flex: 0 0 190rpx;
+  color: #666;
+  background: #f3f3f3;
+}
+.save-btn { flex: 1; }
+.save-btn.disabled { opacity: 0.6; }

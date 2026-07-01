@@ -1,0 +1,56 @@
+.coupon-page { padding: 20rpx 24rpx; }
+.state,
+.empty { padding: 80rpx 0; text-align: center; color: #999; }
+.section-title {
+  margin: 24rpx 0 16rpx;
+  color: #333;
+  font-size: 30rpx;
+  font-weight: bold;
+}
+.clear-card {
+  margin-bottom: 20rpx;
+  padding: 24rpx;
+  color: #666;
+  text-align: center;
+  background: #fff;
+  border-radius: 16rpx;
+  font-size: 28rpx;
+}
+.coupon-card {
+  display: flex;
+  align-items: center;
+  margin-bottom: 18rpx;
+  padding: 24rpx;
+  background: #fff;
+  border-radius: 16rpx;
+}
+.coupon-card.selectable { min-height: 132rpx; }
+.coupon-amount {
+  flex: 0 0 120rpx;
+  color: #c0392b;
+  font-size: 38rpx;
+  font-weight: bold;
+}
+.coupon-main { flex: 1; min-width: 0; }
+.coupon-title { font-size: 29rpx; font-weight: bold; }
+.coupon-rule { margin-top: 8rpx; color: #666; font-size: 25rpx; }
+.coupon-valid { margin-top: 8rpx; color: #999; font-size: 22rpx; }
+.claim-btn,
+.select-mark {
+  flex: 0 0 110rpx;
+  height: 60rpx;
+  line-height: 60rpx;
+  text-align: center;
+  color: #fff;
+  background: #c0392b;
+  border-radius: 999rpx;
+  font-size: 25rpx;
+}
+.claim-btn.disabled {
+  color: #999;
+  background: #f0f0f0;
+}
+.select-mark {
+  flex-basis: 96rpx;
+  margin-left: 18rpx;
+}

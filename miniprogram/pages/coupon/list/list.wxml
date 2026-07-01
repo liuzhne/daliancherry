@@ -1,0 +1,37 @@
+<view class="coupon-page">
+  <view wx:if="{{loading}}" class="state">加载中…</view>
+
+  <block wx:else>
+    <view wx:if="{{selectMode}}" class="clear-card" bindtap="clearCoupon">不使用优惠券</view>
+
+    <block wx:if="{{!selectMode}}">
+      <view class="section-title">可领取</view>
+      <view wx:for="{{templates}}" wx:key="_id" class="coupon-card">
+        <view class="coupon-main">
+          <view class="coupon-title">{{item.title}}</view>
+          <view class="coupon-rule">{{item.couponText}}</view>
+          <view class="coupon-valid">有效期至 {{item.validTo}}</view>
+        </view>
+        <view class="claim-btn {{item.claimed ? 'disabled' : ''}}" data-id="{{item._id}}" bindtap="claim">
+          {{item.claimed ? '已领' : '领取'}}
+        </view>
+      </view>
+    </block>
+
+    <view class="section-title">{{selectMode ? '可用优惠券' : '我的券'}}</view>
+    <view wx:for="{{coupons}}" wx:for-index="couponIndex" wx:key="_id"
+          class="coupon-card selectable" data-index="{{couponIndex}}" bindtap="selectCoupon">
+      <view class="coupon-amount">¥{{item.discountText}}</view>
+      <view class="coupon-main">
+        <view class="coupon-title">{{item.title}}</view>
+        <view class="coupon-rule">{{item.couponText}}</view>
+        <view class="coupon-valid">{{item.validText}}</view>
+      </view>
+      <view wx:if="{{selectMode}}" class="select-mark">使用</view>
+    </view>
+
+    <view wx:if="{{coupons.length === 0 && (selectMode || templates.length === 0)}}" class="empty">
+      {{selectMode ? '暂无可用优惠券' : '暂无优惠券'}}
+    </view>
+  </block>
+</view>

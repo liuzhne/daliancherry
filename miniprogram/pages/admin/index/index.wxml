@@ -1,0 +1,837 @@
+<view class="admin">
+  <view wx:if="{{!authed}}" class="login-panel">
+    <view class="panel-title">运营入口</view>
+    <input class="key-input" password value="{{adminKey}}" placeholder="输入运营密钥" bindinput="inputAdminKey" />
+    <view class="btn btn-primary" bindtap="saveAdminKey">进入</view>
+  </view>
+
+  <block wx:else>
+    <view class="topbar">
+      <view>
+        <view class="top-title">运营台</view>
+        <view class="top-sub">数据看板、发货与售后处理</view>
+      </view>
+      <view class="key-action" bindtap="clearAdminKey">切换密钥</view>
+    </view>
+
+    <view class="tabs">
+      <view wx:for="{{tabs}}" wx:key="key"
+            class="tab {{activeTab === item.key ? 'active' : ''}}"
+            data-key="{{item.key}}" bindtap="switchTab">
+        {{item.name}}
+      </view>
+    </view>
+
+    <view wx:if="{{activeTab === 'dashboard'}}" class="panel dashboard-panel">
+      <view class="filter-row">
+        <view class="select static">实时概览</view>
+        <view class="refresh" bindtap="loadDashboard">刷新</view>
+      </view>
+
+      <view wx:if="{{dashboardLoading}}" class="state">加载中…</view>
+
+      <block wx:if="{{!dashboardLoading && dashboard}}">
+        <view class="dashboard-meta">更新 {{dashboard.generatedText}} · {{dashboard.sampleText}}</view>
+
+        <view class="metric-grid primary">
+          <view wx:for="{{dashboard.primaryMetrics}}" wx:key="label" class="metric-tile">
+            <view class="metric-label">{{item.label}}</view>
+            <view class="metric-value">{{item.value}}<text wx:if="{{item.unit}}" class="metric-unit">{{item.unit}}</text></view>
+          </view>
+        </view>
+
+        <view class="metric-grid secondary">
+          <view wx:for="{{dashboard.secondaryMetrics}}" wx:key="label" class="metric-tile">
+            <view class="metric-label">{{item.label}}</view>
+            <view class="metric-value">{{item.value}}<text wx:if="{{item.unit}}" class="metric-unit">{{item.unit}}</text></view>
+          </view>
+        </view>
+
+        <view class="dashboard-section maintenance-section">
+          <view class="section-title">订单维护</view>
+          <view class="maintenance-row">
+            <view>
+              <view class="maintenance-title">清理超时待付款</view>
+              <view class="muted">取消 30 分钟前未付款订单，自动回补库存和优惠券。</view>
+            </view>
+            <view class="maintenance-btn" bindtap="expirePendingOrders">{{maintenanceRunning ? '处理中…' : '执行'}}</view>
+          </view>
+          <view wx:if="{{maintenanceResult}}" class="maintenance-result">
+            扫描 {{maintenanceResult.checkedCount}} 单 · 取消 {{maintenanceResult.expiredCount}} 单 · 失败 {{maintenanceResult.failedCount}} 单
+          </view>
+        </view>
+
+        <view class="dashboard-grid">
+          <view class="dashboard-section">
+            <view class="section-title">订单状态</view>
+            <view wx:for="{{dashboard.orderStatusRows}}" wx:key="key" class="status-row">
+              <text>{{item.label}}</text>
+              <text>{{item.count}}</text>
+            </view>
+          </view>
+
+          <view class="dashboard-section">
+            <view class="section-title">售后状态</view>
+            <view wx:for="{{dashboard.aftersaleStatusRows}}" wx:key="key" class="status-row">
+              <text>{{item.label}}</text>
+              <text>{{item.count}}</text>
+            </view>
+          </view>
+
+          <view class="dashboard-section">
+            <view class="section-title">赔付</view>
+            <view class="summary-line">
+              <text>累计金额</text>
+              <text>¥{{dashboard.refundSummary.amountText}}</text>
+            </view>
+            <view class="summary-line">
+              <text>今日金额</text>
+              <text>¥{{dashboard.refundSummary.todayAmountText}}</text>
+            </view>
+            <view wx:for="{{dashboard.refundStatusRows}}" wx:key="key" class="status-row">
+              <text>{{item.label}}</text>
+              <text>{{item.count}}</text>
+            </view>
+          </view>
+
+          <view class="dashboard-section">
+            <view class="section-title">评价</view>
+            <view class="summary-line">
+              <text>通过均分</text>
+              <text>{{dashboard.reviewSummary.averageText}}</text>
+            </view>
+            <view wx:for="{{dashboard.reviewStatusRows}}" wx:key="key" class="status-row">
+              <text>{{item.label}}</text>
+              <text>{{item.count}}</text>
+            </view>
+          </view>
+
+          <view class="dashboard-section">
+            <view class="section-title">礼品卡</view>
+            <view class="summary-line">
+              <text>核销率</text>
+              <text>{{dashboard.giftcardSummary.redeemRateText}}</text>
+            </view>
+            <view wx:for="{{dashboard.giftcardStatusRows}}" wx:key="key" class="status-row">
+              <text>{{item.label}}</text>
+              <text>{{item.count}}</text>
+            </view>
+          </view>
+        </view>
+
+        <view class="dashboard-section full">
+          <view class="section-title">库存与预售</view>
+          <view class="inventory-grid">
+            <view>
+              <view class="mini-label">上架商品</view>
+              <view class="mini-number">{{dashboard.inventory.onSaleProductCount}} / {{dashboard.inventory.productCount}}</view>
+            </view>
+            <view>
+              <view class="mini-label">现货 SKU</view>
+              <view class="mini-number">{{dashboard.inventory.stockSkuCount}}</view>
+            </view>
+            <view>
+              <view class="mini-label">现货库存</view>
+              <view class="mini-number">{{dashboard.inventory.stockQtyText}}</view>
+            </view>
+            <view>
+              <view class="mini-label">预售名额</view>
+              <view class="mini-number">{{dashboard.inventory.activeBatchQuotaText}}</view>
+            </view>
+          </view>
+          <view wx:if="{{dashboard.inventory.lowStockSkus.length > 0}}" class="alert-list">
+            <view wx:for="{{dashboard.inventory.lowStockSkus}}" wx:key="skuId" class="alert-row">
+              <view>
+                <view class="alert-title">{{item.title}}</view>
+                <view class="muted">{{item.specText}}</view>
+              </view>
+              <view class="alert-stock">{{item.stockText}}</view>
+            </view>
+          </view>
+          <view wx:else class="muted">暂无低库存规格</view>
+        </view>
+
+        <view class="dashboard-section full">
+          <view class="section-title">营销与会员</view>
+          <view class="inventory-grid">
+            <view>
+              <view class="mini-label">优惠券模板</view>
+              <view class="mini-number">{{dashboard.couponSummary.activeTemplateCount}} / {{dashboard.couponSummary.templateCount}}</view>
+            </view>
+            <view>
+              <view class="mini-label">已领券</view>
+              <view class="mini-number">{{dashboard.couponSummary.claimedCount}}</view>
+            </view>
+            <view>
+              <view class="mini-label">未用券</view>
+              <view class="mini-number">{{dashboard.couponSummary.unusedCount}}</view>
+            </view>
+            <view>
+              <view class="mini-label">会员积分</view>
+              <view class="mini-number">{{dashboard.memberSummary.pointsText}}</view>
+            </view>
+          </view>
+          <view wx:if="{{dashboard.memberLevelRows.length > 0}}" class="level-row">
+            <text wx:for="{{dashboard.memberLevelRows}}" wx:key="key">{{item.label}} {{item.count}}</text>
+          </view>
+        </view>
+
+        <view class="dashboard-section full">
+          <view class="section-title">最近订单</view>
+          <view wx:for="{{dashboard.recentOrders}}" wx:key="_id" class="recent-row">
+            <view>
+              <view class="recent-title">{{item.itemTitle}}</view>
+              <view class="muted">{{item.itemSpecText}} · {{item.typeText}}</view>
+              <view class="muted">{{item.createdText}}</view>
+            </view>
+            <view class="recent-side">
+              <view class="status">{{item.statusText}}</view>
+              <view class="price">¥{{item.payText}}</view>
+            </view>
+          </view>
+          <view wx:if="{{dashboard.recentOrders.length === 0}}" class="empty compact-empty">暂无订单</view>
+        </view>
+      </block>
+    </view>
+
+    <view wx:if="{{activeTab === 'orders'}}" class="panel">
+      <view class="filter-row">
+        <view class="filter-pickers">
+          <picker mode="selector" range="{{orderStatusOptions}}" range-key="label"
+                  value="{{orderStatusIndex}}" bindchange="pickOrderStatus">
+            <view class="select">{{orderStatusOptions[orderStatusIndex].label}}</view>
+          </picker>
+          <picker mode="selector" range="{{orderBatchOptions}}" range-key="label"
+                  value="{{orderBatchIndex}}" bindchange="pickOrderBatch">
+            <view class="select">{{orderBatchOptions[orderBatchIndex].label}}</view>
+          </picker>
+        </view>
+        <view class="refresh" bindtap="loadOrders">刷新</view>
+      </view>
+
+      <view wx:if="{{ordersLoading}}" class="state">加载中…</view>
+
+      <view wx:if="{{!ordersLoading && orderStatusOptions[orderStatusIndex].value === 'paid'}}" class="card trace-test-card">
+        <view class="section-title">发货链路测试</view>
+        <view class="line muted">生成一笔带 Codex 标记的待发货测试订单，用于验证商家端发货主流程。</view>
+        <view wx:if="{{testOrderResult}}" class="line result">测试订单：{{testOrderResult.orderId}}</view>
+        <view class="btn ghost action-btn" bindtap="createTraceTestOrder">
+          {{testOrderCreating ? '生成中…' : '生成测试待发货单'}}
+        </view>
+      </view>
+
+      <view wx:if="{{!ordersLoading && orderStatusOptions[orderStatusIndex].value === 'paid'}}" class="card bulk-ship-card">
+        <view class="section-title">批量发货</view>
+        <view class="field-label">默认快递公司</view>
+        <input class="form-input" value="{{bulkShipCompany}}" placeholder="如 顺丰冷链；填写后每行可只粘贴订单号和运单号" bindinput="inputBulkShipCompany" />
+        <view class="field-label top-label">发货数据</view>
+        <textarea class="form-textarea bulk-ship-textarea" value="{{bulkShipText}}"
+                  placeholder="每行：订单号 快递公司 运单号&#10;或设置默认快递后每行：订单号 运单号"
+                  bindinput="inputBulkShipText" />
+        <view class="btn btn-primary action-btn compact" bindtap="batchShipOrders">
+          {{bulkShipping ? '提交中…' : '批量确认发货'}}
+        </view>
+        <view wx:if="{{bulkShipResult}}" class="bulk-result">
+          提交 {{bulkShipResult.submittedCount}} 单 · 成功 {{bulkShipResult.shippedCount}} 单 · 失败 {{bulkShipResult.failedCount}} 单
+        </view>
+        <view wx:if="{{bulkShipResult && bulkShipResult.failed.length > 0}}" class="bulk-failed">
+          <view wx:for="{{bulkShipResult.failed}}" wx:key="orderId" class="bulk-failed-row">
+            {{item.orderId || '未知订单'}} · {{item.msg}}
+          </view>
+        </view>
+      </view>
+
+      <view wx:for="{{orders}}" wx:for-index="orderIndex" wx:key="_id" class="card">
+        <view class="card-head">
+          <text class="status">{{item.statusText}}</text>
+          <text class="muted">{{item.createdText}}</text>
+        </view>
+        <view class="title">{{item.itemTitle}}</view>
+        <view class="line muted">{{item.itemSpec}} ×{{item.itemQty}}</view>
+        <view wx:if="{{item.batchText}}" class="line batch-line">{{item.batchText}}</view>
+        <view class="line">{{item.contactText}}</view>
+        <view class="line muted">{{item.addressText}}</view>
+        <view class="amount-row">
+          <text>实付</text>
+          <text class="price">¥{{item.payText}}</text>
+        </view>
+
+        <view wx:if="{{item.logistics}}" class="logistics">
+          <text>物流</text>
+          <text>{{item.logisticsText}}</text>
+        </view>
+        <view wx:if="{{item.latestTrace}}" class="line muted">最新轨迹：{{item.latestTrace.content}} · {{item.latestTrace.time}}</view>
+
+        <view wx:if="{{item.status === 'paid'}}" class="ship-form">
+          <input class="form-input" value="{{item.shipCompany}}" placeholder="快递公司"
+                 data-index="{{orderIndex}}" data-field="company" bindinput="inputShipField" />
+          <input class="form-input" value="{{item.shipWaybillNo}}" placeholder="运单号"
+                 data-index="{{orderIndex}}" data-field="waybillNo" bindinput="inputShipField" />
+          <view class="btn btn-primary action-btn" data-index="{{orderIndex}}" bindtap="shipOrder">
+            {{item.shipping ? '提交中…' : '确认发货'}}
+          </view>
+        </view>
+
+        <view wx:if="{{item.status === 'shipped'}}" class="trace-form">
+          <view class="section-title small">追加物流轨迹</view>
+          <input class="form-input" value="{{item.traceTime}}" placeholder="时间，如 2026-06-04 10:30"
+                 data-index="{{orderIndex}}" data-field="time" bindinput="inputTraceField" />
+          <input class="form-input" value="{{item.traceLocation}}" placeholder="地点，如 大连分拨中心"
+                 data-index="{{orderIndex}}" data-field="location" bindinput="inputTraceField" />
+          <textarea class="form-textarea trace-textarea" value="{{item.traceContent}}" placeholder="轨迹内容，如 已到达分拨中心"
+                    data-index="{{orderIndex}}" data-field="content" bindinput="inputTraceField" />
+          <view class="btn btn-primary action-btn" data-index="{{orderIndex}}" bindtap="appendTrace">
+            {{item.tracing ? '提交中…' : '追加轨迹'}}
+          </view>
+        </view>
+      </view>
+
+      <view wx:if="{{!ordersLoading && orders.length === 0}}" class="empty">暂无订单</view>
+    </view>
+
+    <view wx:if="{{activeTab === 'aftersales'}}" class="panel">
+      <view class="filter-row">
+        <picker mode="selector" range="{{aftersaleFilterOptions}}" range-key="label"
+                value="{{aftersaleStatusIndex}}" bindchange="pickAftersaleFilter">
+          <view class="select">{{aftersaleFilterOptions[aftersaleStatusIndex].label}}</view>
+        </picker>
+        <view class="refresh" bindtap="loadAftersales">刷新</view>
+      </view>
+
+      <view wx:if="{{aftersalesLoading}}" class="state">加载中…</view>
+
+      <view wx:for="{{aftersales}}" wx:for-index="aftersaleIndex" wx:key="_id" class="card">
+        <view class="card-head">
+          <text class="status">{{item.statusText}}</text>
+          <text class="muted">{{item.createdText}}</text>
+        </view>
+        <view class="title">{{item.itemTitle}}</view>
+        <view class="line muted">{{item.itemSpec}} ×{{item.itemQty}} · {{item.orderStatusText}}</view>
+        <view class="line">{{item.contactText}}</view>
+        <view class="line muted">{{item.addressText}}</view>
+        <view wx:if="{{item.payText}}" class="amount-row">
+          <text>订单实付</text>
+          <text class="price">¥{{item.payText}}</text>
+        </view>
+
+        <view class="reason">{{item.reason}}</view>
+        <view wx:if="{{item.result}}" class="result">{{item.result}}</view>
+        <view wx:if="{{item.refundText}}" class="refund-line">赔付 ¥{{item.refundText}} · {{item.refundStatusText || '已记录'}}</view>
+        <view wx:if="{{item.proofImages && item.proofImages.length > 0}}" class="proofs">
+          <image wx:for="{{item.proofImages}}" wx:for-item="img" wx:for-index="imageIndex" wx:key="*this"
+                 src="{{img}}" mode="aspectFill" class="proof-img"
+                 data-index="{{aftersaleIndex}}" data-image-index="{{imageIndex}}" bindtap="previewProof" />
+        </view>
+
+        <view class="handle-form">
+          <picker mode="selector" range="{{aftersaleStatusOptions}}" range-key="label"
+                  value="{{item.nextStatusIndex}}" data-index="{{aftersaleIndex}}"
+                  bindchange="pickAftersaleStatus">
+            <view class="select full">{{item.nextStatusText}}</view>
+          </picker>
+          <textarea class="form-textarea" value="{{item.resultDraft}}" placeholder="处理结果"
+                    data-index="{{aftersaleIndex}}" bindinput="inputAftersaleResult" />
+          <view wx:if="{{item.nextStatusValue === 'paid'}}" class="refund-field">
+            <view class="field-label">赔付金额（元）</view>
+            <input class="form-input" type="digit" value="{{item.refundAmountDraft}}" placeholder="如 20.00"
+                   data-index="{{aftersaleIndex}}" bindinput="inputAftersaleRefund" />
+          </view>
+          <view class="btn btn-primary action-btn" data-index="{{aftersaleIndex}}" bindtap="updateAftersale">
+            {{item.updating ? '更新中…' : '更新售后'}}
+          </view>
+        </view>
+      </view>
+
+      <view wx:if="{{!aftersalesLoading && aftersales.length === 0}}" class="empty">暂无售后申请</view>
+    </view>
+
+    <view wx:if="{{activeTab === 'reviews'}}" class="panel">
+      <view class="filter-row">
+        <picker mode="selector" range="{{reviewStatusOptions}}" range-key="label"
+                value="{{reviewStatusIndex}}" bindchange="pickReviewFilter">
+          <view class="select">{{reviewStatusOptions[reviewStatusIndex].label}}</view>
+        </picker>
+        <view class="refresh" bindtap="loadReviews">刷新</view>
+      </view>
+
+      <view wx:if="{{reviewsLoading}}" class="state">加载中…</view>
+
+      <view wx:for="{{reviews}}" wx:for-index="reviewIndex" wx:key="_id" class="card">
+        <view class="card-head">
+          <text class="status">评分 {{item.rating}}.0</text>
+          <text class="muted">{{item.createdText}}</text>
+        </view>
+        <view class="title">{{item.itemTitle}}</view>
+        <view class="line muted">{{item.itemSpec}} · {{item.auditStatus}}</view>
+        <view wx:if="{{item.content}}" class="reason">{{item.content}}</view>
+        <view wx:if="{{item.images && item.images.length > 0}}" class="proofs">
+          <image wx:for="{{item.images}}" wx:for-item="img" wx:for-index="imageIndex" wx:key="*this"
+                 src="{{img}}" mode="aspectFill" class="proof-img"
+                 data-index="{{reviewIndex}}" data-image-index="{{imageIndex}}" bindtap="previewReviewImages" />
+        </view>
+
+        <view class="handle-form">
+          <picker mode="selector" range="{{reviewAuditOptions}}" range-key="label"
+                  value="{{item.auditIndex}}" data-index="{{reviewIndex}}"
+                  bindchange="pickReviewAudit">
+            <view class="select full">{{item.auditText}}</view>
+          </picker>
+          <textarea class="form-textarea" value="{{item.auditNoteDraft}}" placeholder="审核备注（选填）"
+                    data-index="{{reviewIndex}}" bindinput="inputReviewNote" />
+          <view class="btn btn-primary action-btn" data-index="{{reviewIndex}}" bindtap="updateReview">
+            {{item.updating ? '更新中…' : '更新评价'}}
+          </view>
+        </view>
+      </view>
+
+      <view wx:if="{{!reviewsLoading && reviews.length === 0}}" class="empty">暂无评价</view>
+    </view>
+
+    <view wx:if="{{activeTab === 'giftcards'}}" class="panel">
+      <view class="filter-row">
+        <view class="select static">礼品卡</view>
+        <view class="refresh" bindtap="refreshGiftcards">刷新</view>
+      </view>
+
+      <view class="card">
+        <view class="section-title">发放礼品卡</view>
+        <picker mode="selector" range="{{giftcardTypeOptions}}" range-key="label"
+                value="{{giftcardTypeIndex}}" bindchange="pickGiftcardType">
+          <view class="select full">{{giftcardTypeOptions[giftcardTypeIndex].label}}</view>
+        </picker>
+        <view wx:if="{{giftcardTypeOptions[giftcardTypeIndex].value === 'sku_right'}}" class="top-label">
+          <picker mode="selector" range="{{giftcardSkuOptions}}" range-key="label"
+                  value="{{giftcardSkuIndex}}" bindchange="pickGiftcardSku">
+            <view class="select full">{{giftcardSkuOptions[giftcardSkuIndex].label || '选择商品规格'}}</view>
+          </picker>
+        </view>
+        <view wx:else class="field-grid">
+          <view class="mini-field">
+            <view class="field-label">储值面额（元）</view>
+            <input class="mini-input" type="digit" value="{{giftcardAmount}}" data-field="giftcardAmount" bindinput="inputGiftcardField" />
+          </view>
+          <view class="mini-field">
+            <view class="field-label">有效期</view>
+            <input class="mini-input" value="{{giftcardExpiresAt}}" placeholder="YYYY-MM-DD" data-field="giftcardExpiresAt" bindinput="inputGiftcardField" />
+          </view>
+        </view>
+        <view class="field-grid">
+          <view class="mini-field">
+            <view class="field-label">卡面名称</view>
+            <input class="mini-input" value="{{giftcardTitle}}" data-field="giftcardTitle" bindinput="inputGiftcardField" />
+          </view>
+          <view wx:if="{{giftcardTypeOptions[giftcardTypeIndex].value === 'sku_right'}}" class="mini-field">
+            <view class="field-label">提货数量</view>
+            <input class="mini-input" type="number" value="{{giftcardQty}}" data-field="giftcardQty" bindinput="inputGiftcardField" />
+          </view>
+          <view wx:if="{{giftcardTypeOptions[giftcardTypeIndex].value === 'sku_right'}}" class="mini-field">
+            <view class="field-label">有效期</view>
+            <input class="mini-input" value="{{giftcardExpiresAt}}" placeholder="YYYY-MM-DD" data-field="giftcardExpiresAt" bindinput="inputGiftcardField" />
+          </view>
+          <view class="mini-field">
+            <view class="field-label">备注</view>
+            <input class="mini-input" value="{{giftcardNote}}" data-field="giftcardNote" bindinput="inputGiftcardField" />
+          </view>
+        </view>
+        <view class="btn btn-primary action-btn giftcard-issue" bindtap="issueGiftcard">
+          {{giftcardIssuing ? '发放中…' : '生成礼品卡'}}
+        </view>
+      </view>
+
+      <view wx:if="{{issuedGiftcard}}" class="card issued-card">
+        <view class="section-title">发卡结果</view>
+        <view class="line">类型：{{issuedGiftcard.typeText}}</view>
+        <view class="line">卡号：{{issuedGiftcard.cardNo}}</view>
+        <view class="line">卡密：{{issuedGiftcard.secret}}</view>
+        <view wx:if="{{issuedGiftcard.balanceText}}" class="line">面额：¥{{issuedGiftcard.balanceText}}</view>
+        <view class="line muted">卡密只在本次生成后显示，请及时交付用户。</view>
+      </view>
+
+      <view class="card">
+        <view class="card-head">
+          <view class="section-title no-margin">礼品卡对账</view>
+          <view class="muted">{{giftcardReconcileLoading ? '加载中…' : '基础汇总'}}</view>
+        </view>
+        <view wx:if="{{giftcardReconcile}}" class="metric-grid compact-metric-grid">
+          <view class="metric">
+            <view class="metric-value">{{giftcardReconcile.cardCount}}</view>
+            <view class="metric-label">卡片总数</view>
+          </view>
+          <view class="metric">
+            <view class="metric-value">{{giftcardReconcile.activeCount}}</view>
+            <view class="metric-label">可用卡</view>
+          </view>
+          <view class="metric">
+            <view class="metric-value">{{giftcardReconcile.redeemedCount}}</view>
+            <view class="metric-label">已核销</view>
+          </view>
+          <view class="metric">
+            <view class="metric-value">{{giftcardReconcile.refundedCount}}</view>
+            <view class="metric-label">已退卡</view>
+          </view>
+        </view>
+        <view wx:if="{{giftcardReconcile}}" class="field-grid reconcile-grid">
+          <view class="mini-field">
+            <view class="field-label">储值发卡面额</view>
+            <view class="readonly-field">¥{{giftcardReconcile.issuedAmountText}}</view>
+          </view>
+          <view class="mini-field">
+            <view class="field-label">剩余余额</view>
+            <view class="readonly-field">¥{{giftcardReconcile.remainingBalanceText}}</view>
+          </view>
+          <view class="mini-field">
+            <view class="field-label">订单抵扣</view>
+            <view class="readonly-field">¥{{giftcardReconcile.orderDeductText}}</view>
+          </view>
+          <view class="mini-field">
+            <view class="field-label">退卡金额</view>
+            <view class="readonly-field">¥{{giftcardReconcile.refundedText}}</view>
+          </view>
+        </view>
+        <view wx:if="{{!giftcardReconcile && !giftcardReconcileLoading}}" class="empty compact-empty">暂无对账数据</view>
+      </view>
+
+      <view class="card giftcard-log-card">
+        <view class="card-head">
+          <view class="section-title no-margin">卡片管理</view>
+          <view class="muted">{{giftcardCardsLoading ? '加载中…' : '最近 30 张'}}</view>
+        </view>
+        <view wx:if="{{giftcardCardsLoading}}" class="state compact-state">加载中…</view>
+        <block wx:else>
+          <view wx:for="{{giftcardCards}}" wx:for-index="cardIndex" wx:key="_id" class="giftcard-card-row">
+            <view class="card-head">
+              <view>
+                <view class="line strong-line">{{item.cardNo}}</view>
+                <view class="line muted">{{item.typeText}} · {{item.statusText}} · {{item.buyerText}} · {{item.ownerText}}</view>
+              </view>
+              <view class="status">{{item.type === 'balance' ? '¥' + item.balanceText : '提货'}}</view>
+            </view>
+            <view wx:if="{{item.purchaseOrderText}}" class="line muted">{{item.purchaseOrderText}}</view>
+            <view wx:if="{{item.refundable}}" class="refund-form">
+              <view class="field-grid">
+                <view class="mini-field">
+                  <view class="field-label">退卡金额（元）</view>
+                  <input class="mini-input" type="digit" value="{{item.refundAmountDraft}}"
+                         data-index="{{cardIndex}}" data-field="refundAmountDraft" bindinput="inputGiftcardCardField" />
+                </view>
+                <view class="mini-field">
+                  <view class="field-label">退卡原因</view>
+                  <input class="mini-input" value="{{item.refundReasonDraft}}" placeholder="如用户退卡"
+                         data-index="{{cardIndex}}" data-field="refundReasonDraft" bindinput="inputGiftcardCardField" />
+                </view>
+              </view>
+              <view class="btn ghost action-btn compact" data-index="{{cardIndex}}" bindtap="refundGiftcard">
+                {{item.refunding ? '退卡中…' : '手工退卡'}}
+              </view>
+            </view>
+            <view wx:else class="line muted">不可退卡</view>
+          </view>
+          <view wx:if="{{giftcardCards.length === 0}}" class="empty compact-empty">暂无礼品卡</view>
+        </block>
+      </view>
+
+      <view class="card giftcard-log-card">
+        <view class="card-head">
+          <view class="section-title no-margin">礼品卡流水</view>
+          <view class="muted">{{giftcardLogsLoading ? '加载中…' : '最近 80 条'}}</view>
+        </view>
+        <view wx:if="{{giftcardLogsLoading}}" class="state compact-state">加载中…</view>
+        <block wx:else>
+          <view wx:for="{{giftcardLogs}}" wx:key="_id" class="giftcard-log-row">
+            <view class="giftcard-log-main">
+              <view class="card-head">
+                <text class="status">{{item.typeText}}</text>
+                <text class="muted">{{item.createdText}}</text>
+              </view>
+              <view class="line log-target">{{item.cardText}}</view>
+              <view wx:if="{{item.detailText}}" class="line muted">{{item.detailText}}</view>
+            </view>
+          </view>
+          <view wx:if="{{giftcardLogs.length === 0}}" class="empty compact-empty">暂无礼品卡流水</view>
+        </block>
+      </view>
+    </view>
+
+    <view wx:if="{{activeTab === 'coupons'}}" class="panel">
+      <view class="filter-row">
+        <view class="select static">优惠券模板</view>
+        <view class="refresh" bindtap="loadCoupons">刷新</view>
+      </view>
+
+      <view wx:if="{{couponsLoading}}" class="state">加载中…</view>
+
+      <view wx:for="{{coupons}}" wx:for-index="couponIndex" wx:key="_localKey" class="card coupon-card">
+        <view class="card-head">
+          <view class="section-title no-margin">{{item.isNew ? '新增优惠券' : item.title}}</view>
+          <view wx:if="{{!item.isNew}}" class="muted">已领 {{item.claimedText}}</view>
+        </view>
+        <view class="field-grid">
+          <view class="mini-field">
+            <view class="field-label">名称</view>
+            <input class="mini-input" value="{{item.title}}" data-index="{{couponIndex}}" data-field="title" bindinput="inputCouponField" />
+          </view>
+          <view class="mini-field">
+            <view class="field-label">状态</view>
+            <picker mode="selector" range="{{couponTemplateStatusOptions}}" range-key="label"
+                    value="{{item.statusIndex}}" data-index="{{couponIndex}}" bindchange="pickCouponStatus">
+              <view class="mini-select">{{item.statusText}}</view>
+            </picker>
+          </view>
+          <view class="mini-field">
+            <view class="field-label">满减门槛（元）</view>
+            <input class="mini-input" type="digit" value="{{item.thresholdDraft}}" data-index="{{couponIndex}}" data-field="thresholdDraft" bindinput="inputCouponField" />
+          </view>
+          <view class="mini-field">
+            <view class="field-label">优惠金额（元）</view>
+            <input class="mini-input" type="digit" value="{{item.amountDraft}}" data-index="{{couponIndex}}" data-field="amountDraft" bindinput="inputCouponField" />
+          </view>
+          <view class="mini-field">
+            <view class="field-label">总库存</view>
+            <input class="mini-input" type="number" value="{{item.totalStockDraft}}" data-index="{{couponIndex}}" data-field="totalStockDraft" bindinput="inputCouponField" />
+          </view>
+          <view class="mini-field">
+            <view class="field-label">适用范围</view>
+            <input class="mini-input" value="{{item.scope}}" data-index="{{couponIndex}}" data-field="scope" bindinput="inputCouponField" />
+          </view>
+          <view class="mini-field">
+            <view class="field-label">开始日期</view>
+            <input class="mini-input" value="{{item.validFromDraft}}" placeholder="YYYY-MM-DD" data-index="{{couponIndex}}" data-field="validFromDraft" bindinput="inputCouponField" />
+          </view>
+          <view class="mini-field">
+            <view class="field-label">结束日期</view>
+            <input class="mini-input" value="{{item.validToDraft}}" placeholder="YYYY-MM-DD" data-index="{{couponIndex}}" data-field="validToDraft" bindinput="inputCouponField" />
+          </view>
+        </view>
+        <view class="btn btn-primary action-btn compact" data-index="{{couponIndex}}" bindtap="saveCoupon">
+          {{item.saving ? '保存中…' : '保存优惠券'}}
+        </view>
+      </view>
+
+      <view wx:if="{{!couponsLoading && coupons.length === 0}}" class="empty">暂无优惠券模板</view>
+    </view>
+
+    <view wx:if="{{activeTab === 'content'}}" class="panel">
+      <view class="filter-row">
+        <view class="select static">首页装修</view>
+        <view class="refresh" bindtap="loadContent">刷新</view>
+      </view>
+
+      <view wx:if="{{contentLoading}}" class="state">加载中…</view>
+
+      <view wx:if="{{!contentLoading}}" class="content-block">
+        <view class="section-title">客服与售后</view>
+        <view class="card content-card">
+          <view class="field-grid">
+            <view class="mini-field">
+              <view class="field-label">服务时间</view>
+              <input class="mini-input" value="{{supportSettings.serviceHours}}" data-field="serviceHours" bindinput="inputSupportField" />
+            </view>
+            <view class="mini-field">
+              <view class="field-label">客服电话</view>
+              <input class="mini-input" value="{{supportSettings.phone}}" data-field="phone" bindinput="inputSupportField" />
+            </view>
+            <view class="mini-field">
+              <view class="field-label">客服微信</view>
+              <input class="mini-input" value="{{supportSettings.wechat}}" data-field="wechat" bindinput="inputSupportField" />
+            </view>
+          </view>
+          <view class="field-label top-label">售后说明</view>
+          <textarea class="form-textarea content-textarea" value="{{supportSettings.promise}}" data-field="promise" bindinput="inputSupportField" />
+          <view class="btn btn-primary action-btn compact" bindtap="saveSupportSettings">
+            {{supportSettingsSaving ? '保存中…' : '保存客服设置'}}
+          </view>
+        </view>
+
+        <view class="section-title">Banner</view>
+        <view wx:for="{{banners}}" wx:for-index="bannerIndex" wx:key="_id" class="card content-card">
+          <view class="card-head">
+            <view class="title inline-title">{{item.title}}</view>
+            <view class="sale-switch">
+              <text>{{item.statusDraft === 'active' ? '展示' : '隐藏'}}</text>
+              <switch checked="{{item.statusDraft === 'active'}}" color="#c0392b"
+                      data-index="{{bannerIndex}}" bindchange="toggleBannerStatus" />
+            </view>
+          </view>
+          <view class="field-grid">
+            <view class="mini-field">
+              <view class="field-label">标题</view>
+              <input class="mini-input" value="{{item.title}}" data-index="{{bannerIndex}}" data-field="title" bindinput="inputBannerField" />
+            </view>
+            <view class="mini-field">
+              <view class="field-label">排序</view>
+              <input class="mini-input" type="number" value="{{item.sortDraft}}" data-index="{{bannerIndex}}" data-field="sortDraft" bindinput="inputBannerField" />
+            </view>
+            <view class="mini-field">
+              <view class="field-label">链接类型</view>
+              <input class="mini-input" value="{{item.linkType}}" data-index="{{bannerIndex}}" data-field="linkType" bindinput="inputBannerField" />
+            </view>
+            <view class="mini-field">
+              <view class="field-label">链接值</view>
+              <input class="mini-input" value="{{item.linkValue}}" data-index="{{bannerIndex}}" data-field="linkValue" bindinput="inputBannerField" />
+            </view>
+          </view>
+          <view class="field-label top-label">副标题</view>
+          <input class="mini-input" value="{{item.subtitle}}" data-index="{{bannerIndex}}" data-field="subtitle" bindinput="inputBannerField" />
+          <view class="field-label top-label">图片路径</view>
+          <input class="mini-input" value="{{item.image}}" data-index="{{bannerIndex}}" data-field="image" bindinput="inputBannerField" />
+          <view class="btn btn-primary action-btn compact" data-index="{{bannerIndex}}" bindtap="saveBanner">
+            {{item.saving ? '保存中…' : '保存 Banner'}}
+          </view>
+        </view>
+
+        <view class="section-title content-title">文章</view>
+        <view wx:for="{{articles}}" wx:for-index="articleIndex" wx:key="_id" class="card content-card">
+          <view class="card-head">
+            <view class="title inline-title">{{item.title}}</view>
+            <view class="sale-switch">
+              <text>{{item.statusDraft === 'active' ? '展示' : '隐藏'}}</text>
+              <switch checked="{{item.statusDraft === 'active'}}" color="#c0392b"
+                      data-index="{{articleIndex}}" bindchange="toggleArticleStatus" />
+            </view>
+          </view>
+          <view class="field-grid">
+            <view class="mini-field">
+              <view class="field-label">标题</view>
+              <input class="mini-input" value="{{item.title}}" data-index="{{articleIndex}}" data-field="title" bindinput="inputArticleField" />
+            </view>
+            <view class="mini-field">
+              <view class="field-label">分类</view>
+              <input class="mini-input" value="{{item.category}}" data-index="{{articleIndex}}" data-field="category" bindinput="inputArticleField" />
+            </view>
+            <view class="mini-field">
+              <view class="field-label">排序</view>
+              <input class="mini-input" type="number" value="{{item.sortDraft}}" data-index="{{articleIndex}}" data-field="sortDraft" bindinput="inputArticleField" />
+            </view>
+            <view class="mini-field">
+              <view class="field-label">封面</view>
+              <input class="mini-input" value="{{item.cover}}" data-index="{{articleIndex}}" data-field="cover" bindinput="inputArticleField" />
+            </view>
+          </view>
+          <view class="field-label top-label">摘要</view>
+          <textarea class="form-textarea content-textarea" value="{{item.summary}}" data-index="{{articleIndex}}" data-field="summary" bindinput="inputArticleField" />
+          <view class="field-label top-label">正文</view>
+          <textarea class="form-textarea article-textarea" value="{{item.content}}" data-index="{{articleIndex}}" data-field="content" bindinput="inputArticleField" />
+          <view class="btn btn-primary action-btn compact" data-index="{{articleIndex}}" bindtap="saveArticle">
+            {{item.saving ? '保存中…' : '保存文章'}}
+          </view>
+        </view>
+
+        <view wx:if="{{banners.length === 0 && articles.length === 0}}" class="empty">暂无内容配置</view>
+      </view>
+    </view>
+
+    <view wx:if="{{activeTab === 'logs'}}" class="panel">
+      <view class="filter-row">
+        <view class="select static">最近操作</view>
+        <view class="refresh" bindtap="loadAdminLogs">刷新</view>
+      </view>
+
+      <view wx:if="{{adminLogsLoading}}" class="state">加载中…</view>
+
+      <view wx:for="{{adminLogs}}" wx:key="_id" class="card log-card">
+        <view class="card-head">
+          <text class="status">{{item.actionText}}</text>
+          <text class="muted">{{item.createdText}}</text>
+        </view>
+        <view class="line log-target">{{item.targetText}}</view>
+        <view wx:if="{{item.detailText}}" class="line muted">{{item.detailText}}</view>
+      </view>
+
+      <view wx:if="{{!adminLogsLoading && adminLogs.length === 0}}" class="empty">暂无操作日志</view>
+    </view>
+
+    <view wx:if="{{activeTab === 'products'}}" class="panel">
+      <view class="filter-row">
+        <view class="select static">全部商品</view>
+        <view class="refresh" bindtap="loadProducts">刷新</view>
+      </view>
+
+      <view wx:if="{{productsLoading}}" class="state">加载中…</view>
+
+      <view wx:for="{{products}}" wx:for-index="productIndex" wx:key="_id" class="card product-card">
+        <view class="card-head">
+          <view>
+            <view class="product-title">{{item.title}}</view>
+            <view class="muted">{{item.variety}} · {{item.origin}}</view>
+          </view>
+          <view class="sale-switch">
+            <text>{{item.saleText}}</text>
+            <switch checked="{{item.onSale}}" color="#c0392b"
+                    data-index="{{productIndex}}" bindchange="toggleProductSale" />
+          </view>
+        </view>
+
+        <view class="sku-box" wx:for="{{item.skus}}" wx:for-item="sku" wx:for-index="skuIndex" wx:key="_id">
+          <view class="sku-head">
+            <view class="sku-title">{{sku.specText}}</view>
+            <view class="muted">{{sku.gradeMm}} · {{sku.weight}}</view>
+          </view>
+
+          <view class="field-grid">
+            <view class="mini-field">
+              <view class="field-label">售价</view>
+              <input class="mini-input" type="digit" value="{{sku.priceDraft}}"
+                     data-product-index="{{productIndex}}" data-sku-index="{{skuIndex}}"
+                     data-field="priceDraft" bindinput="inputSkuField" />
+            </view>
+            <view class="mini-field">
+              <view class="field-label">划线价</view>
+              <input class="mini-input" type="digit" value="{{sku.marketDraft}}"
+                     data-product-index="{{productIndex}}" data-sku-index="{{skuIndex}}"
+                     data-field="marketDraft" bindinput="inputSkuField" />
+            </view>
+            <view class="mini-field">
+              <view class="field-label">会员价</view>
+              <input class="mini-input" type="digit" value="{{sku.memberDraft}}"
+                     data-product-index="{{productIndex}}" data-sku-index="{{skuIndex}}"
+                     data-field="memberDraft" bindinput="inputSkuField" />
+            </view>
+            <view class="mini-field">
+              <view class="field-label">库存</view>
+              <input class="mini-input" type="number" value="{{sku.stockDraft}}"
+                     data-product-index="{{productIndex}}" data-sku-index="{{skuIndex}}"
+                     data-field="stockDraft" bindinput="inputSkuField" />
+            </view>
+            <view class="mini-field">
+              <view class="field-label">限购</view>
+              <input class="mini-input" type="number" value="{{sku.limitDraft}}"
+                     data-product-index="{{productIndex}}" data-sku-index="{{skuIndex}}"
+                     data-field="limitDraft" bindinput="inputSkuField" />
+            </view>
+          </view>
+
+          <view class="btn btn-primary action-btn compact"
+                data-product-index="{{productIndex}}" data-sku-index="{{skuIndex}}" bindtap="saveSku">
+            {{sku.saving ? '保存中…' : '保存 SKU'}}
+          </view>
+
+          <view wx:if="{{sku.batch}}" class="batch-box">
+            <view class="batch-title">预售档期：{{sku.batch.wave}}</view>
+            <view class="field-grid batch-grid">
+              <view class="mini-field">
+                <view class="field-label">名额库存</view>
+                <input class="mini-input" type="number" value="{{sku.batchQuotaDraft}}"
+                       data-product-index="{{productIndex}}" data-sku-index="{{skuIndex}}"
+                       data-field="batchQuotaDraft" bindinput="inputSkuField" />
+              </view>
+              <view class="mini-field">
+                <view class="field-label">状态</view>
+                <picker mode="selector" range="{{batchStatusOptions}}" range-key="label"
+                        value="{{sku.batchStatusIndex}}" data-product-index="{{productIndex}}"
+                        data-sku-index="{{skuIndex}}" bindchange="pickBatchStatus">
+                  <view class="mini-select">{{sku.batchStatusText}}</view>
+                </picker>
+              </view>
+            </view>
+            <view class="btn btn-primary action-btn compact"
+                  data-product-index="{{productIndex}}" data-sku-index="{{skuIndex}}" bindtap="saveBatch">
+              {{sku.savingBatch ? '保存中…' : '保存档期'}}
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <view wx:if="{{!productsLoading && products.length === 0}}" class="empty">暂无商品</view>
+    </view>
+  </block>
+</view>

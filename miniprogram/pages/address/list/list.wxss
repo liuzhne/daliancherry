@@ -1,0 +1,61 @@
+.address-page { padding: 20rpx 24rpx 140rpx; }
+.tools {
+  display: flex;
+  gap: 18rpx;
+  margin-bottom: 20rpx;
+}
+.tool-btn {
+  flex: 1;
+  height: 72rpx;
+  line-height: 72rpx;
+  text-align: center;
+  color: #666;
+  background: #fff;
+  border-radius: 999rpx;
+  font-size: 28rpx;
+}
+.tool-btn.primary {
+  color: #fff;
+  background: #c0392b;
+}
+.state { padding: 80rpx 0; text-align: center; color: #999; }
+.address-card {
+  margin-bottom: 20rpx;
+  padding: 26rpx 24rpx 20rpx;
+  background: #fff;
+  border-radius: 16rpx;
+}
+.card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16rpx;
+}
+.contact { flex: 1; min-width: 0; font-size: 30rpx; font-weight: bold; }
+.default-tag {
+  flex: 0 0 auto;
+  padding: 5rpx 14rpx;
+  color: #c0392b;
+  background: #fdeceb;
+  border-radius: 999rpx;
+  font-size: 22rpx;
+}
+.address-text {
+  margin-top: 14rpx;
+  color: #666;
+  font-size: 26rpx;
+  line-height: 1.5;
+}
+.card-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 28rpx;
+  margin-top: 20rpx;
+  padding-top: 18rpx;
+  border-top: 1rpx solid #f1f1f1;
+}
+.action { color: #666; font-size: 26rpx; }
+.action.strong { color: #c0392b; font-weight: bold; }
+.empty { padding: 120rpx 0; text-align: center; color: #999; }
+.empty-title { margin-bottom: 12rpx; color: #333; font-size: 30rpx; font-weight: bold; }
+.empty-sub { font-size: 25rpx; }

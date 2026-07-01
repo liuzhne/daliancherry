@@ -1,0 +1,146 @@
+<view wx:if="{{loading}}" class="state">加载中…</view>
+
+<view wx:else class="detail">
+  <view class="status-card">
+    <view class="status">{{statusText}}</view>
+    <view class="status-sub">{{orderTypeText}} · {{createdText}}</view>
+  </view>
+
+  <view class="card">
+    <view class="section-title">商品</view>
+    <view class="item" wx:for="{{order.items}}" wx:key="skuId">
+      <view class="cover {{item.snapshot.cover ? '' : 'placeholder-cover'}}">
+        <image wx:if="{{item.snapshot.cover}}" src="{{item.snapshot.cover}}" mode="aspectFill" class="cover-img" />
+        <view wx:else class="cover-ph">{{item.snapshot.variety}}</view>
+      </view>
+      <view class="item-info">
+        <view class="title">{{item.snapshot.title}}</view>
+        <view class="meta">{{item.snapshot.grade}} / {{item.snapshot.pack}}</view>
+        <view class="meta">果径 {{item.snapshot.gradeMm}} · ×{{item.qty}}</view>
+        <view class="price">¥{{item.linePriceText}}</view>
+        <view wx:if="{{canReview && order.status === 'done' && !item.reviewed}}" class="mini-action"
+              data-sku-id="{{item.skuId}}" bindtap="applyReview">评价晒单</view>
+        <view wx:if="{{canReview && order.status === 'done' && item.reviewed}}" class="reviewed">已评价</view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{!isGiftcardPurchase}}" class="card">
+    <view class="section-title">收货信息</view>
+    <view class="line">{{order.addressSnapshot.name}} {{order.addressSnapshot.phone}}</view>
+    <view class="line muted">{{addressText}}</view>
+  </view>
+
+  <view wx:if="{{isGiftcardPurchase}}" class="card">
+    <view class="section-title">电子卡</view>
+    <view class="line">支付完成后，可在「我的 → 礼品卡」查看卡号和卡密。</view>
+    <view wx:if="{{order.giftcardNo}}" class="line muted">卡号 {{order.giftcardNo}}</view>
+  </view>
+
+  <view wx:if="{{logistics}}" class="card">
+    <view class="section-title">物流信息</view>
+    <view class="line">{{logistics.company}} {{logistics.waybillNo}}</view>
+    <view wx:if="{{logisticsTraces.length > 0}}" class="trace-list">
+      <view wx:for="{{logisticsTraces}}" wx:key="key" class="trace-row {{index === 0 ? 'latest' : ''}}">
+        <view class="trace-dot"></view>
+        <view class="trace-main">
+          <view class="trace-content">{{item.contentText}}</view>
+          <view class="trace-meta">{{item.timeText}} {{item.locationText}}</view>
+        </view>
+      </view>
+    </view>
+    <view wx:else class="line muted">暂无物流轨迹</view>
+  </view>
+
+  <view class="card">
+    <view class="section-title">金额</view>
+    <view class="amount-row">
+      <text>商品金额</text>
+      <text>¥{{amountText}}</text>
+    </view>
+    <view class="amount-row">
+      <text>运费</text>
+      <text>¥{{freightText}}</text>
+    </view>
+    <view wx:if="{{freightRuleText}}" class="freight-rule">{{freightRuleText}}</view>
+    <view wx:if="{{order.discountFen > 0}}" class="amount-row discount">
+      <text>{{discountLabel}}</text>
+      <text>-¥{{discountText}}</text>
+    </view>
+    <block wx:if="{{isDepositOrder}}">
+      <view class="amount-row">
+        <text>订单总额</text>
+        <text>¥{{totalDueText}}</text>
+      </view>
+      <view class="amount-row discount">
+        <text>定金</text>
+        <text>¥{{depositText}}</text>
+      </view>
+      <view class="amount-row">
+        <text>{{finalStatusText}}</text>
+        <text>¥{{finalPayText}}</text>
+      </view>
+    </block>
+    <view class="amount-row total">
+      <text>{{isDepositOrder ? '本次应付' : '实付'}}</text>
+      <text class="price">¥{{payText}}</text>
+    </view>
+  </view>
+
+  <view wx:if="{{order.giftMessage}}" class="card">
+    <view class="section-title">备注</view>
+    <view class="line muted">{{order.giftMessage}}</view>
+  </view>
+
+  <view wx:if="{{order.status === 'paid' && canSubscribeShipping}}" class="card notice-card">
+    <view>
+      <view class="section-title">发货通知</view>
+      <view class="line muted">发货后通过微信通知</view>
+    </view>
+    <view class="notice-btn" bindtap="subscribeShipping">{{subscribingShipping ? '提交中…' : '订阅'}}</view>
+  </view>
+
+  <view wx:if="{{order.status === 'pending' && enableDevPay}}" class="card dev-card">
+    <view>
+      <view class="section-title dev-title">支付调试</view>
+      <view class="line muted">当前仅开发环境显示</view>
+    </view>
+    <view class="dev-btn" bindtap="devMarkPaid">{{devPaying ? '标记中…' : '开发标记已付款'}}</view>
+  </view>
+
+  <view wx:if="{{order.status === 'deposit_paid' && enableDevPay}}" class="card dev-card">
+    <view>
+      <view class="section-title dev-title">尾款调试</view>
+      <view class="line muted">当前仅开发环境显示</view>
+    </view>
+    <view class="dev-btn" bindtap="devMarkFinalPaid">{{devPaying ? '标记中…' : '开发标记尾款'}}</view>
+  </view>
+
+  <view wx:if="{{aftersales.length > 0}}" class="card">
+    <view class="section-title">售后记录</view>
+    <view class="aftersale" wx:for="{{aftersales}}" wx:key="_id">
+      <view class="line">{{item.statusText}} · {{item.createdText}}</view>
+      <view class="line muted">{{item.reason}}</view>
+      <view wx:if="{{item.result}}" class="line result">{{item.result}}</view>
+      <view wx:if="{{item.refundText}}" class="line result">赔付 ¥{{item.refundText}} · {{item.refundStatusText || '已记录'}}</view>
+    </view>
+  </view>
+
+  <view wx:if="{{order.status === 'pending'}}" class="action-bar">
+    <view class="btn ghost" bindtap="cancelOrder">{{canceling ? '取消中…' : '取消订单'}}</view>
+    <view class="btn btn-primary" bindtap="payAgain">{{paying ? '支付中…' : '继续支付'}}</view>
+  </view>
+
+  <view wx:if="{{order.status === 'deposit_paid'}}" class="action-bar">
+    <view class="btn btn-primary single" bindtap="payFinal">{{paying ? '支付中…' : '支付尾款'}}</view>
+  </view>
+
+  <view wx:if="{{canAftersale && order.status === 'shipped'}}" class="action-bar">
+    <view class="btn ghost" bindtap="applyAftersale">申请坏果包赔</view>
+    <view class="btn btn-primary" bindtap="confirmReceipt">{{receiving ? '确认中…' : '确认收货'}}</view>
+  </view>
+
+  <view wx:if="{{canAftersale && order.status === 'done'}}" class="action-bar">
+    <view class="btn btn-primary single" bindtap="applyAftersale">申请坏果包赔</view>
+  </view>
+</view>

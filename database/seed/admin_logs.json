@@ -1,0 +1,1 @@
+{"_id":"admin_logs_initialized","action":"system.init","targetType":"system","targetId":"admin_logs","detail":{"note":"initialize admin logs collection"},"operator":"system","source":"seed","createdAt":"2026-06-04T00:00:00.000Z"}

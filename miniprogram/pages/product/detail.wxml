@@ -1,0 +1,87 @@
+<view wx:if="{{loading}}" class="state">加载中…</view>
+
+<view wx:if="{{spu}}" class="detail">
+  <view class="cover {{spu.cover ? '' : 'placeholder-cover'}}">
+    <image wx:if="{{spu.cover}}" src="{{spu.cover}}" mode="aspectFill" class="cover-img" />
+    <view wx:else class="cover-ph-text">{{spu.variety}}</view>
+  </view>
+
+  <view class="head card">
+    <view class="price-row">
+      <text class="price big">¥{{priceText}}</text>
+      <text wx:if="{{curSku && marketText}}" class="market">¥{{marketText}}</text>
+    </view>
+    <view wx:if="{{memberSavingText}}" class="member-save">{{memberSavingText}}</view>
+    <view class="title">{{spu.title}}</view>
+    <view class="origin">产地：{{spu.origin}}</view>
+    <view class="tags">
+      <text class="tag" wx:for="{{spu.tags}}" wx:for-item="t" wx:key="*this">{{t}}</text>
+    </view>
+  </view>
+
+  <view wx:if="{{batch}}" class="card presale-box">
+    <view class="presale-title">🍒 预售 · {{batch.wave}}</view>
+    <view class="presale-line">预计发货：{{batch.shipStart}} 至 {{batch.shipEnd}}</view>
+    <view class="presale-line">付款方式：{{batch.payType}} · 剩余名额 {{batch.quotaStock}}</view>
+  </view>
+
+  <view class="card spec">
+    <view class="spec-label">分级（果径）</view>
+    <view class="chips">
+      <view class="chip {{selGrade === g ? 'on' : ''}}" wx:for="{{grades}}" wx:for-item="g" wx:key="*this"
+            data-v="{{g}}" bindtap="selectGrade">{{g}}</view>
+    </view>
+
+    <view class="spec-label">包装规格</view>
+    <view class="chips">
+      <view class="chip {{selPack === p ? 'on' : ''}}" wx:for="{{packs}}" wx:for-item="p" wx:key="*this"
+            data-v="{{p}}" bindtap="selectPack">{{p}}</view>
+    </view>
+
+    <view wx:if="{{curSku}}" class="sku-meta">
+      <text>果径 {{curSku.gradeMm}}</text>
+      <text wx:if="{{curSku.batchId}}"> · 预售</text>
+      <text wx:else> · 现货库存 {{curSku.stock}}</text>
+      <text wx:if="{{curSku.limitPerUser}}"> · 限购 {{curSku.limitPerUser}}</text>
+    </view>
+    <view wx:else class="sku-meta warn">该规格组合暂无货</view>
+
+    <view class="qty-row">
+      <text class="spec-label inline">数量</text>
+      <view class="stepper">
+        <view class="step" data-d="-1" bindtap="changeQty">−</view>
+        <text class="qty">{{qty}}</text>
+        <view class="step" data-d="1" bindtap="changeQty">+</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="card detail-text">
+    <view class="spec-label">商品详情</view>
+    <view class="desc">{{spu.detail}}</view>
+  </view>
+
+  <view class="card reviews">
+    <view class="review-head">
+      <view class="spec-label inline">评价晒单</view>
+      <view class="review-summary">{{reviewSummaryText}}</view>
+    </view>
+    <view wx:for="{{reviews}}" wx:for-index="reviewIndex" wx:key="_id" class="review-item">
+      <view class="review-line">
+        <text class="rating">评分 {{item.rating}}.0</text>
+        <text class="review-date">{{item.createdText}}</text>
+      </view>
+      <view wx:if="{{item.content}}" class="review-content">{{item.content}}</view>
+      <view wx:if="{{item.imageCount}}" class="review-images" data-index="{{reviewIndex}}" bindtap="previewReviewImages">
+        查看晒单 {{item.imageCount}} 张
+      </view>
+    </view>
+    <view wx:if="{{reviews.length === 0}}" class="review-empty">暂无评价</view>
+  </view>
+
+  <view class="buybar">
+    <view class="buybar-price">¥{{priceText}}</view>
+    <view class="cart-btn" bindtap="addCart">{{addingCart ? '加入中…' : '加购物车'}}</view>
+    <view class="buybar-btn btn-primary" bindtap="buy">{{spu.isPresale ? '立即预订' : '立即购买'}}</view>
+  </view>
+</view>
